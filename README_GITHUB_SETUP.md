@@ -1,30 +1,33 @@
-# MTG Codex — Commander Lab Preview
+# MTG Codex — Commander Playtest Preview 1.2
 
-This is a separate visual prototype based on Commander Forge 5.32. It does **not** replace the Commander Forge site.
+This is a **separate GitHub Pages visual prototype**. It does not replace or modify the Commander Forge repository.
 
-## Important before uploading
-
-The preview intentionally removes the visible Online Multiplayer and Feedback features. It also uses separate localStorage/cache keys, so a new GitHub Pages path will not reuse Commander Forge saves.
-
-The core bundle can fall back to live MTGJSON for official precons, but for the most reliable **Official precon** search you should also copy the existing `data/precons/` folder from the Commander Forge repository into this new repository.
+The concept is intentionally shown as an upgraded **MTG Codex → Deck Dr. → Test** feature because that is where the current Codex web playtest lives.
 
 ## Recommended repository name
 
-`mtg-codex-commander-lab-preview`
+`mtg-codex-commander-test-preview`
 
-## Files in this package
+## Upload these files to the repository root
 
 - `index.html`
-- `mtg-codex-commander-lab-1.0.0.js`
-- `mtg-codex-commander-lab-1.0.0.css`
+- `mtg-codex-commander-test-1.2.0.js`
+- `mtg-codex-commander-test-1.2.0.css`
 - `codex-mark.svg`
 - `card-back.svg`
 - `demo-card.svg`
 - `manifest.webmanifest`
 - `sw.js`
 
-## Optional folder to copy from Commander Forge
+The package also contains this guide and `PREVIEW_CHANGES.md`; uploading those is optional.
 
-- `data/precons/` — keeps official precon search same-origin and reliable.
+## Important
 
-Do not copy `feedback-config.js` into this preview; the preview has no feedback form.
+- Do **not** upload `feedback-config.js`. This preview intentionally has no Commander Forge feedback form.
+- The visible Online Multiplayer option is removed and PeerJS is not loaded.
+- The preview uses its own browser storage/cache names, separate from Commander Forge.
+- The Codex navigation in this standalone repo is a visual integration mockup. Home/Scan/Search/etc. do not try to recreate the real Codex pages.
+
+## Official precon search
+
+The app can use its online MTGJSON fallback. For the most reliable same-origin official-precon search, you can later copy the existing `data/precons/` folder from the Commander Forge repo into this preview repo.

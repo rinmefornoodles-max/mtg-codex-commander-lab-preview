@@ -1,13 +1,30 @@
-# Commander Lab Preview 1.0 — design changes
+# MTG Codex Commander Playtest Preview 1.2
 
-- Rebranded the visible experience as **MTG Codex — Commander Lab**.
-- Matched the Codex screenshots with a near-black shell, gold brand accent, purple/blue feature accents, thin borders, and compact navigation.
-- Reworked the landing screen for wide desktop browsers instead of simply stretching a mobile layout.
-- Kept responsive phone/tablet behavior and restyled the mobile action bar.
-- Restyled the game header, playmat surfaces, inspector, setup flow, coach, dialogs, and tutorial.
-- Removed the visible **Online Multiplayer** feature and removed PeerJS from the page.
-- Removed the Commander Forge Google Sheets **Feedback** UI/config from this preview.
-- Isolated saved games, tutorial progress, card caches, deck caches, and token caches from Commander Forge.
-- Kept the core solo table, tutorial, rules reference, card zoom, coach, deck import, and local two-deck practice behavior.
+This version changes the concept from a separate Codex "Game" mini-app into an upgraded **Deck Dr. → Test** experience.
 
-This is a visual/integration preview, not a replacement for the Commander Forge repository.
+## Visual direction
+
+- Matches the supplied MTG Codex web screenshots: near-black background, charcoal panels, thin gray borders, gold primary accents, purple tutorial/coach accents, and blue secondary accents.
+- Removes the old Commander Forge green-black/felt visual treatment from the landing page and tabletop.
+- Keeps green only for small Codex-style success/status states where it is useful rather than using it as the product theme.
+- Uses more of the desktop browser width, larger table regions, and a wider card inspector so the web version does not feel like a mobile screen stretched across a monitor.
+- Keeps responsive phone/tablet behavior.
+
+## Codex integration concept
+
+- The standalone preview shows the **Deck Dr.** header and tabs with **Test** active.
+- The bottom navigation shows **Decks** active, matching where Codex currently places its quick playtest.
+- In the real MTG Codex app/site, their existing navigation should remain. The developer would integrate only the upgraded Test content/table, not a duplicate navigation system.
+
+## Product scope
+
+- Solo Commander playtest
+- Local test opponent
+- Interactive Commander tutorial
+- Rules reference
+- Strategy coach
+- Card inspection and large zoom
+- Deck import and official-precon lookup
+- Tokens, counters, equipment, commander tax/damage, poison, graveyard/exile/library tools
+
+The visible Online Multiplayer and Commander Forge feedback systems remain removed from this preview.

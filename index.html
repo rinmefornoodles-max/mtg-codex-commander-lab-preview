@@ -4,62 +4,75 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#090a0b" />
-  <meta name="description" content="MTG Codex Commander Lab — a clean solo Commander practice table, interactive tutorial, and strategy coach." />
-  <title>MTG Codex — Commander Lab</title>
+  <meta name="description" content="MTG Codex Commander Playtest — a clean solo Commander practice table, interactive tutorial, and strategy coach." />
+  <title>MTG Codex — Commander Playtest</title>
   <link rel="icon" href="./codex-mark.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./mtg-codex-commander-lab-1.0.0.css" />
+  <link rel="stylesheet" href="./mtg-codex-commander-test-1.2.0.css" />
 </head>
 <body>
-  <div id="title-screen" class="forge-title-screen codex-title-screen" aria-label="MTG Codex Commander Lab title screen">
-    <header class="codex-preview-topbar">
-      <div class="codex-wordmark" aria-label="MTG Codex">
-        <span class="codex-wordmark-icon">◈</span>
-        <span class="codex-wordmark-mtg">MTG</span>
-        <span class="codex-wordmark-codex">CODEX</span><sup>™</sup>
-      </div>
-      <div class="codex-preview-badge">COMMANDER LAB · CONCEPT</div>
+  <div id="title-screen" class="forge-title-screen codex-title-screen codex-test-screen" aria-label="MTG Codex Deck Dr Test preview">
+    <header class="codex-deckdr-header">
+      <button class="codex-back" type="button" aria-label="Back preview">← Back</button>
+      <div class="codex-deckdr-title"><span class="codex-stethoscope">♧</span><strong>Deck Dr.</strong></div>
+      <div class="codex-header-spacer" aria-hidden="true">◇</div>
     </header>
-    <div class="forge-title-shell">
-      <section class="forge-title-card codex-hero-card">
-        <div class="codex-hero-grid">
-          <div class="codex-hero-copy">
-            <div class="forge-title-eyebrow">GAME · SOLO COMMANDER</div>
-            <h1 class="forge-title-heading"><span>Commander</span> Lab</h1>
-            <p class="forge-title-tagline">Practice real Commander decisions, learn by playing, and test a deck without needing a full pod.</p>
-            <div class="codex-feature-chips" aria-label="Features">
-              <span>Solo table</span><span>Interactive tutorial</span><span>Strategy coach</span><span>Card zoom</span>
-            </div>
-            <div class="forge-title-main-actions codex-main-actions">
-              <button class="forge-title-btn primary" data-title-action="solo"><span class="codex-action-icon">▶</span><span><strong>Start Solo Practice</strong><small>Load two decks and play a local test game</small></span></button>
-              <button class="forge-title-btn tutorial" data-title-action="tutorial"><span class="codex-action-icon">✦</span><span><strong>Interactive Commander Tutorial</strong><small>Learn mulligans, mana, combat, the command zone, and more</small></span></button>
-            </div>
-            <div class="forge-title-small-actions">
-              <button class="forge-title-btn ghost" id="continue-game-btn" data-title-action="continue">↻ Continue Game</button>
-              <button class="forge-title-btn ghost" data-title-action="howto">? How It Works</button>
-              <button class="forge-title-btn ghost" data-title-action="settings">⚙ Settings</button>
-            </div>
-          </div>
-          <aside class="codex-feature-stack" aria-label="Commander Lab highlights">
-            <div class="codex-feature-card gold"><span class="codex-feature-icon">▣</span><div><strong>Practice Table</strong><p>Drag cards naturally, inspect anything, manage zones, counters, commander tax, and mulligans.</p></div></div>
-            <div class="codex-feature-card purple"><span class="codex-feature-icon">✦</span><div><strong>Learn by Doing</strong><p>The tutorial gives you specific hands and makes you perform the same actions used on the real table.</p></div></div>
-            <div class="codex-feature-card blue"><span class="codex-feature-icon">⌁</span><div><strong>Strategy Coach</strong><p>Get practical advice based on the board and known information without reading hidden cards.</p></div></div>
-            <div class="codex-desktop-note"><strong>Designed for web too.</strong><span>Wider layouts, cleaner spacing, readable controls, and a responsive mobile table.</span></div>
-          </aside>
-        </div>
-        <div class="forge-title-footer">
-          <div class="forge-title-version">Commander Lab Preview 1.0 · Solo training concept</div>
-          <div class="forge-title-legal">MTG Codex Commander Lab concept preview. Magic: The Gathering is a trademark of Wizards of the Coast LLC.</div>
-        </div>
+    <nav class="codex-deck-tabs" aria-label="Deck Dr preview tabs">
+      <span>Decks</span><span>Build</span><span>Analyze</span><span>Deck Gen</span><span>Top Deck Builds</span><span class="active">Test</span>
+    </nav>
+
+    <main class="codex-test-main">
+      <section class="codex-test-intro">
+        <div class="codex-game-glyph">🎮</div>
+        <div class="forge-title-eyebrow">DECK DR. · TEST</div>
+        <h1>Commander <span>Playtest</span></h1>
+        <p>Go beyond a quick goldfish. Practice a real Commander board, learn the rules by playing, and get strategy help without leaving the Codex deck workflow.</p>
       </section>
-    </div>
+
+      <section class="codex-test-actions" aria-label="Commander playtest actions">
+        <button class="codex-test-action primary" data-title-action="solo">
+          <span class="codex-action-icon">▶</span>
+          <span><strong>Start Commander Playtest</strong><small>Load your deck and a local test opponent, then play on the full table.</small></span>
+          <b>→</b>
+        </button>
+        <button class="codex-test-action tutorial" data-title-action="tutorial">
+          <span class="codex-action-icon">✦</span>
+          <span><strong>Interactive Commander Tutorial</strong><small>Learn mulligans, mana, combat, commander tax, and the interface by actually doing each action.</small></span>
+          <b>→</b>
+        </button>
+      </section>
+
+      <section class="codex-test-grid">
+        <article class="codex-test-card gold">
+          <span class="codex-mini-icon">▣</span>
+          <div><strong>Full tabletop</strong><p>Readable cards, drag-and-drop zones, commander damage, poison, counters, equipment, tokens, and graveyards.</p></div>
+        </article>
+        <article class="codex-test-card purple">
+          <span class="codex-mini-icon">⌁</span>
+          <div><strong>Strategy coach</strong><p>Practical suggestions based on the current board and information a real player could reasonably know.</p></div>
+        </article>
+        <article class="codex-test-card blue">
+          <span class="codex-mini-icon">◎</span>
+          <div><strong>Built for web</strong><p>A wider desktop table and inspector instead of simply stretching the mobile layout across the browser.</p></div>
+        </article>
+      </section>
+
+      <section class="codex-test-utility-row">
+        <button class="codex-utility-btn" id="continue-game-btn" data-title-action="continue">↻ Continue saved test</button>
+        <button class="codex-utility-btn" data-title-action="howto">? How it works</button>
+        <button class="codex-utility-btn" data-title-action="settings">⚙ Settings</button>
+      </section>
+
+      <div class="codex-integration-note"><strong>Preview behavior:</strong> the Codex navigation is shown to demonstrate placement. In the real MTG Codex site, their existing Deck Dr. routes and bottom navigation would stay in control; only this upgraded Test content/table would be integrated.</div>
+    </main>
+
     <nav class="codex-preview-nav" aria-label="MTG Codex preview navigation">
-      <span><b>⌂</b>Home</span><span><b>▣</b>Scan</span><span><b>⌕</b>Search</span><span><b>▤</b>Decks</span><span><b>◇</b>Collection</span><span class="active"><b>⬡</b>Game</span>
+      <span><b>⌂</b>Home</span><span><b>▣</b>Scan</span><span><b>⌕</b>Search</span><span class="active"><b>▤</b>Decks</span><span><b>◇</b>Collection</span><span><b>⬡</b>Game</span>
     </nav>
   </div>
   <div id="title-help" class="forge-title-help" aria-hidden="true">
     <section class="forge-title-help-card" role="dialog" aria-modal="true" aria-labelledby="title-help-heading">
-      <h2 id="title-help-heading">How to use Commander Lab</h2>
+      <h2 id="title-help-heading">How to use Commander Playtest</h2>
       <ol>
         <li>Choose <strong>Solo Practice</strong> to load your deck and a local opponent deck for testing.</li>
         <li>Paste a decklist or search for an official precon, then validate and choose your commander.</li>
@@ -111,18 +124,18 @@
     </section>
   </div>
 
-  <div id="app" aria-live="polite"><div class="boot-loading">Loading MTG Codex Commander Lab…</div></div>
+  <div id="app" aria-live="polite"><div class="boot-loading">Loading MTG Codex Commander Playtest…</div></div>
   <div id="toast-root" aria-live="assertive"></div>
   <script>
     (() => {
-      const APP_VERSION='1.0.0';
-      const STORAGE_KEY='mtg-codex-commander-lab-state-v1';
+      const APP_VERSION='1.2.0';
+      const STORAGE_KEY='mtg-codex-commander-test-state-v1';
       const app=document.getElementById('app');
       const title=document.getElementById('title-screen');
       const help=document.getElementById('title-help');
       const continueBtn=document.getElementById('continue-game-btn');
       window.__forgeStarted=false;
-      const show=(message)=>{app.innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#08090a;color:#f4f5f7;font-family:system-ui,sans-serif"><div style="max-width:760px;background:#151619;border:1px solid #6e3036;border-radius:16px;padding:22px"><h1 style="margin-top:0">MTG Codex Commander Lab could not start</h1><p>The single app bundle did not load. Make sure <strong>mtg-codex-commander-lab-1.0.0.js</strong> was uploaded beside index.html.</p><pre style="white-space:pre-wrap;overflow:auto;background:#0d0e10;padding:12px;border-radius:10px;color:#ffb4b4">${String(message||'Unknown startup error')}</pre><button onclick="location.reload()" style="padding:10px 16px;border-radius:10px;border:0;cursor:pointer">Reload</button></div></div>`};
+      const show=(message)=>{app.innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#071015;color:#eef3ee;font-family:system-ui,sans-serif"><div style="max-width:760px;background:#101c22;border:1px solid #a85151;border-radius:16px;padding:22px"><h1 style="margin-top:0">MTG Codex Commander Playtest could not start</h1><p>The single app bundle did not load. Make sure <strong>mtg-codex-commander-test-1.2.0.js</strong> was uploaded beside index.html.</p><pre style="white-space:pre-wrap;overflow:auto;background:#071015;padding:12px;border-radius:10px;color:#ffb4b4">${String(message||'Unknown startup error')}</pre><button onclick="location.reload()" style="padding:10px 16px;border-radius:10px;border:0;cursor:pointer">Reload</button></div></div>`};
       window.__forgeBootError=show;
       window.addEventListener('error',(e)=>show(e.error?.stack||e.message));
       window.addEventListener('unhandledrejection',(e)=>show(e.reason?.stack||e.reason));
@@ -207,7 +220,7 @@
         },
         {
           title: 'Start the game & mulligan',
-          html: `<h2>Start the game and mulligan</h2><ol><li>Put your commander face up in the command zone.</li><li>Shuffle your 99-card library.</li><li>Draw seven cards.</li><li>Decide whether to keep or mulligan.</li></ol><h3>Commander mulligans</h3><p>Commander commonly uses the London mulligan with a free first mulligan in multiplayer: you redraw seven, then after additional mulligans you put a number of cards on the bottom equal to the non-free mulligans you took.</p><div class="tutorial-example"><strong>Beginner keep guideline</strong>A hand with roughly 2–4 lands, something useful to cast early, and colors that let you cast your spells is usually much safer than a hand full of expensive cards.</div><h3>Who draws first?</h3><div class="tutorial-rule"><strong>Two-player game</strong>The starting player skips the draw step of their first turn. Commander Lab follows this on its solo test table.</div><div class="tutorial-rule"><strong>Free-for-all multiplayer with 3+ players</strong>No player skips their first draw step.</div>`
+          html: `<h2>Start the game and mulligan</h2><ol><li>Put your commander face up in the command zone.</li><li>Shuffle your 99-card library.</li><li>Draw seven cards.</li><li>Decide whether to keep or mulligan.</li></ol><h3>Commander mulligans</h3><p>Commander commonly uses the London mulligan with a free first mulligan in multiplayer: you redraw seven, then after additional mulligans you put a number of cards on the bottom equal to the non-free mulligans you took.</p><div class="tutorial-example"><strong>Beginner keep guideline</strong>A hand with roughly 2–4 lands, something useful to cast early, and colors that let you cast your spells is usually much safer than a hand full of expensive cards.</div><h3>Who draws first?</h3><div class="tutorial-rule"><strong>Two-player game</strong>The starting player skips the draw step of their first turn. Commander Playtest follows this on its solo test table.</div><div class="tutorial-rule"><strong>Free-for-all multiplayer with 3+ players</strong>No player skips their first draw step.</div>`
         },
         {
           title: 'Mana, lands & costs',
@@ -239,7 +252,7 @@
         },
         {
           title: 'Tokens, counters & attachments',
-          html: `<h2>Tokens, counters, Equipment, and Auras</h2><h3>Tokens</h3><p>Tokens are permanents created by effects. A token can die or be exiled, but once it leaves the battlefield it ceases to exist shortly afterward as a state-based action. It cannot remain in a graveyard or hand like a normal card.</p><h3>Counters</h3><p>Counters modify or track objects and players. Examples include +1/+1 counters, -1/-1 counters, loyalty, charge, page, stun, shield, poison, and many set-specific counters. A counter is not the same thing as a temporary “gets +1/+1 until end of turn” effect.</p><h3>Equipment</h3><p>Equipment is normally an artifact that stays on the battlefield. Its equip ability usually works only at sorcery speed unless something says otherwise. If the equipped creature leaves, the Equipment stays.</p><h3>Auras</h3><p>Auras enchant something specified by their “enchant” ability. If an Aura is on an illegal object or is no longer attached to anything it can enchant, state-based actions normally put it into its owner’s graveyard.</p><div class="tutorial-check"><strong>Commander Lab tip</strong>Use the counter/keyword controls for effects the app cannot infer automatically, and use predefined tokens when a card creates a named token.</div>`
+          html: `<h2>Tokens, counters, Equipment, and Auras</h2><h3>Tokens</h3><p>Tokens are permanents created by effects. A token can die or be exiled, but once it leaves the battlefield it ceases to exist shortly afterward as a state-based action. It cannot remain in a graveyard or hand like a normal card.</p><h3>Counters</h3><p>Counters modify or track objects and players. Examples include +1/+1 counters, -1/-1 counters, loyalty, charge, page, stun, shield, poison, and many set-specific counters. A counter is not the same thing as a temporary “gets +1/+1 until end of turn” effect.</p><h3>Equipment</h3><p>Equipment is normally an artifact that stays on the battlefield. Its equip ability usually works only at sorcery speed unless something says otherwise. If the equipped creature leaves, the Equipment stays.</p><h3>Auras</h3><p>Auras enchant something specified by their “enchant” ability. If an Aura is on an illegal object or is no longer attached to anything it can enchant, state-based actions normally put it into its owner’s graveyard.</p><div class="tutorial-check"><strong>Commander Playtest tip</strong>Use the counter/keyword controls for effects the app cannot infer automatically, and use predefined tokens when a card creates a named token.</div>`
         },
         {
           title: 'State-based actions & dying',
@@ -429,7 +442,7 @@
           G12:{eyebrow:'Damage',title:'End the turn',text:'Your attack dealt 6 damage. The opponent is down to 4 life.',why:'You are one clean flying attack away from winning.',buttons:[['End turn','guided-end-3','primary']]},
           G13:{eyebrow:'Opponent develops',title:'Your final turn begins',text:'The opponent played a 2/2 ground blocker. Your Serra Angel is now ready to attack.',why:'A normal ground creature cannot block a creature with flying unless it also has flying or reach.',buttons:[['Go to combat','go-final-combat','primary']]},
           G14:{eyebrow:'Find lethal',title:'Attack with Serra Angel',text:'The opponent is at 4 life. Click Serra Angel and choose Attack to finish the game.',why:'Its 4 flying power is lethal, and the opponent’s ground blocker cannot block it.'},
-          G15:{eyebrow:'Victory',title:'You finished the guided game',text:'You just played through a shortened Commander game instead of only reading about one.',why:'You made land drops, managed mana, used removal, chose not to make a bad attack, blocked, used an instant, cast your commander, and found lethal through flying.',buttons:[['Practice in Commander Lab','open-solo','primary'],['Play tutorial again','restart-tutorial','ghost'],['Rules reference','rules-reference','ghost']]},
+          G15:{eyebrow:'Victory',title:'You finished the guided game',text:'You just played through a shortened Commander game instead of only reading about one.',why:'You made land drops, managed mana, used removal, chose not to make a bad attack, blocked, used an instant, cast your commander, and found lethal through flying.',buttons:[['Practice in Commander Playtest','open-solo','primary'],['Play tutorial again','restart-tutorial','ghost'],['Rules reference','rules-reference','ghost']]},
         };
         return guides[s]||guides.B0;
       }
@@ -469,7 +482,7 @@
             <div class="it-inspector-details"><div class="it-inspector-meta">${card.cost||''}${card.cost?' · ':''}${card.type||''}</div>${card.text?`<div class="it-inspector-oracle">${card.text}</div>`:''}${card.power!==undefined&&card.power!==''?`<div class="it-inspector-pt">${card.power}/${card.toughness}</div>`:''}
               ${expected?`<div class="it-inspector-drag-note"><strong>To play/move this card:</strong> close this view and drag it to the highlighted ${expected==='bottom'?'Bottom of library':expected} area.</div>`:''}
               <div class="it-inspector-actions"><h4>Card actions</h4>${lessonAction?`<button class="btn primary" type="button" data-it-inspector="lesson" data-card-id="${card.id}">${lessonAction}</button>`:''}<button class="btn ghost" type="button" disabled>Graveyard</button><button class="btn ghost" type="button" disabled>Exile</button><button class="btn ghost" type="button" disabled>Return to hand</button></div>
-              <p class="it-inspector-note">The normal Commander Lab card menu has full zone, counter, attachment, and keyword actions. During the tutorial, actions that would skip the lesson stay locked.</p>
+              <p class="it-inspector-note">The normal Commander Playtest card menu has full zone, counter, attachment, and keyword actions. During the tutorial, actions that would skip the lesson stay locked.</p>
             </div>
           </div>`;
         itCardInspector?.classList.add('open'); itCardInspector?.setAttribute('aria-hidden','false');
@@ -762,6 +775,6 @@
       });
     })();
   </script>
-  <script defer src="./mtg-codex-commander-lab-1.0.0.js" onerror="window.__forgeBootError('HTTP error while loading mtg-codex-commander-lab-1.0.0.js')"></script>
+  <script defer src="./mtg-codex-commander-test-1.2.0.js" onerror="window.__forgeBootError('HTTP error while loading mtg-codex-commander-test-1.2.0.js')"></script>
 </body>
 </html>
