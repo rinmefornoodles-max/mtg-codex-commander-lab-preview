@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700">
+ <rect width="500" height="700" rx="36" fill="#0c0d10"/><rect x="18" y="18" width="464" height="664" rx="28" fill="#17131f" stroke="#d5ad18" stroke-width="6"/>
+ <circle cx="250" cy="350" r="125" fill="#0f1014" stroke="#7545cf" stroke-width="10"/><path d="M250 235l28 77 82 3-64 51 22 79-68-45-68 45 22-79-64-51 82-3z" fill="#d5ad18" opacity=".88"/>
+ <text x="250" y="610" fill="#d8b21d" font-family="Arial,sans-serif" font-size="30" font-weight="700" text-anchor="middle">MTG CODEX</text>
+</svg>

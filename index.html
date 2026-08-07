@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090a0b" />
+  <meta name="description" content="MTG Codex Commander Lab — a clean solo Commander practice table, interactive tutorial, and strategy coach." />
+  <title>MTG Codex — Commander Lab</title>
+  <link rel="icon" href="./codex-mark.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./mtg-codex-commander-lab-1.0.0.css" />
+</head>
+<body>
+  <div id="title-screen" class="forge-title-screen codex-title-screen" aria-label="MTG Codex Commander Lab title screen">
+    <header class="codex-preview-topbar">
+      <div class="codex-wordmark" aria-label="MTG Codex">
+        <span class="codex-wordmark-icon">◈</span>
+        <span class="codex-wordmark-mtg">MTG</span>
+        <span class="codex-wordmark-codex">CODEX</span><sup>™</sup>
+      </div>
+      <div class="codex-preview-badge">COMMANDER LAB · CONCEPT</div>
+    </header>
+    <div class="forge-title-shell">
+      <section class="forge-title-card codex-hero-card">
+        <div class="codex-hero-grid">
+          <div class="codex-hero-copy">
+            <div class="forge-title-eyebrow">GAME · SOLO COMMANDER</div>
+            <h1 class="forge-title-heading"><span>Commander</span> Lab</h1>
+            <p class="forge-title-tagline">Practice real Commander decisions, learn by playing, and test a deck without needing a full pod.</p>
+            <div class="codex-feature-chips" aria-label="Features">
+              <span>Solo table</span><span>Interactive tutorial</span><span>Strategy coach</span><span>Card zoom</span>
+            </div>
+            <div class="forge-title-main-actions codex-main-actions">
+              <button class="forge-title-btn primary" data-title-action="solo"><span class="codex-action-icon">▶</span><span><strong>Start Solo Practice</strong><small>Load two decks and play a local test game</small></span></button>
+              <button class="forge-title-btn tutorial" data-title-action="tutorial"><span class="codex-action-icon">✦</span><span><strong>Interactive Commander Tutorial</strong><small>Learn mulligans, mana, combat, the command zone, and more</small></span></button>
+            </div>
+            <div class="forge-title-small-actions">
+              <button class="forge-title-btn ghost" id="continue-game-btn" data-title-action="continue">↻ Continue Game</button>
+              <button class="forge-title-btn ghost" data-title-action="howto">? How It Works</button>
+              <button class="forge-title-btn ghost" data-title-action="settings">⚙ Settings</button>
+            </div>
+          </div>
+          <aside class="codex-feature-stack" aria-label="Commander Lab highlights">
+            <div class="codex-feature-card gold"><span class="codex-feature-icon">▣</span><div><strong>Practice Table</strong><p>Drag cards naturally, inspect anything, manage zones, counters, commander tax, and mulligans.</p></div></div>
+            <div class="codex-feature-card purple"><span class="codex-feature-icon">✦</span><div><strong>Learn by Doing</strong><p>The tutorial gives you specific hands and makes you perform the same actions used on the real table.</p></div></div>
+            <div class="codex-feature-card blue"><span class="codex-feature-icon">⌁</span><div><strong>Strategy Coach</strong><p>Get practical advice based on the board and known information without reading hidden cards.</p></div></div>
+            <div class="codex-desktop-note"><strong>Designed for web too.</strong><span>Wider layouts, cleaner spacing, readable controls, and a responsive mobile table.</span></div>
+          </aside>
+        </div>
+        <div class="forge-title-footer">
+          <div class="forge-title-version">Commander Lab Preview 1.0 · Solo training concept</div>
+          <div class="forge-title-legal">MTG Codex Commander Lab concept preview. Magic: The Gathering is a trademark of Wizards of the Coast LLC.</div>
+        </div>
+      </section>
+    </div>
+    <nav class="codex-preview-nav" aria-label="MTG Codex preview navigation">
+      <span><b>⌂</b>Home</span><span><b>▣</b>Scan</span><span><b>⌕</b>Search</span><span><b>▤</b>Decks</span><span><b>◇</b>Collection</span><span class="active"><b>⬡</b>Game</span>
+    </nav>
+  </div>
+  <div id="title-help" class="forge-title-help" aria-hidden="true">
+    <section class="forge-title-help-card" role="dialog" aria-modal="true" aria-labelledby="title-help-heading">
+      <h2 id="title-help-heading">How to use Commander Lab</h2>
+      <ol>
+        <li>Choose <strong>Solo Practice</strong> to load your deck and a local opponent deck for testing.</li>
+        <li>Paste a decklist or search for an official precon, then validate and choose your commander.</li>
+        <li>Use drag-and-drop, quick actions, and zone drawers to play the game on-screen.</li>
+        <li>Open <strong>Coach</strong> when you want tactical advice based on the visible board and your private information.</li><li>Use the <strong>Interactive Tutorial</strong> if you want the app to teach the controls and Commander basics step by step.</li>
+      </ol>
+      <div class="forge-title-help-close"><button class="forge-title-btn primary" data-title-action="close-help">Close</button></div>
+    </section>
+  </div>
+
+  <div id="commander-tutorial" class="commander-tutorial" aria-hidden="true">
+    <section class="commander-tutorial-shell" role="dialog" aria-modal="true" aria-labelledby="commander-tutorial-heading">
+      <header class="commander-tutorial-header">
+        <div><h2 id="commander-tutorial-heading">Commander Rules Reference</h2><p>A readable reference for the rules you practice in the interactive tutorial.</p></div>
+        <button class="icon-btn commander-tutorial-close" data-tutorial-action="close" aria-label="Close Commander tutorial">×</button>
+      </header>
+      <div class="commander-tutorial-main">
+        <nav id="commander-tutorial-nav" class="commander-tutorial-nav" aria-label="Tutorial lessons"></nav>
+        <article id="commander-tutorial-content" class="commander-tutorial-content"></article>
+      </div>
+      <footer class="commander-tutorial-footer">
+        <button class="btn ghost" data-tutorial-action="previous">‹ Previous</button>
+        <div class="tutorial-progress-wrap"><div class="tutorial-progress"><span id="tutorial-progress-bar"></span></div><div id="tutorial-progress-label" class="tutorial-progress-label"></div></div>
+        <div class="commander-tutorial-footer-actions"><button class="btn" data-tutorial-action="next">Next ›</button><button class="btn primary" data-tutorial-action="practice">Practice</button></div>
+      </footer>
+    </section>
+  </div>
+
+
+  <div id="interactive-tutorial" class="interactive-tutorial" aria-hidden="true">
+    <section class="it-shell" role="dialog" aria-modal="true" aria-labelledby="interactive-tutorial-heading">
+      <header class="it-header">
+        <div class="it-header-title"><h2 id="interactive-tutorial-heading">Interactive Commander Tutorial</h2><p id="it-header-subtitle">Learn by actually playing the cards.</p></div>
+        <button class="icon-btn" data-it-action="close" aria-label="Close interactive tutorial">×</button>
+      </header>
+      <div id="it-body" class="it-body"></div>
+    </section>
+  </div>
+
+  <div id="it-card-inspector" class="it-card-inspector" aria-hidden="true">
+    <section id="it-card-inspector-card" class="it-card-inspector-card" role="dialog" aria-modal="true" aria-label="Tutorial card details"></section>
+  </div>
+
+  <div id="forge-card-zoom" class="forge-card-zoom" aria-hidden="true">
+    <section class="forge-card-zoom-shell" role="dialog" aria-modal="true" aria-label="Large card view">
+      <button id="forge-card-zoom-close" class="icon-btn forge-card-zoom-close" type="button" aria-label="Close large card view">×</button>
+      <img id="forge-card-zoom-image" alt="Large Magic card" />
+      <p class="forge-card-zoom-hint">Click outside the card or press Esc to close.</p>
+    </section>
+  </div>
+
+  <div id="app" aria-live="polite"><div class="boot-loading">Loading MTG Codex Commander Lab…</div></div>
+  <div id="toast-root" aria-live="assertive"></div>
+  <script>
+    (() => {
+      const APP_VERSION='1.0.0';
+      const STORAGE_KEY='mtg-codex-commander-lab-state-v1';
+      const app=document.getElementById('app');
+      const title=document.getElementById('title-screen');
+      const help=document.getElementById('title-help');
+      const continueBtn=document.getElementById('continue-game-btn');
+      window.__forgeStarted=false;
+      const show=(message)=>{app.innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#08090a;color:#f4f5f7;font-family:system-ui,sans-serif"><div style="max-width:760px;background:#151619;border:1px solid #6e3036;border-radius:16px;padding:22px"><h1 style="margin-top:0">MTG Codex Commander Lab could not start</h1><p>The single app bundle did not load. Make sure <strong>mtg-codex-commander-lab-1.0.0.js</strong> was uploaded beside index.html.</p><pre style="white-space:pre-wrap;overflow:auto;background:#0d0e10;padding:12px;border-radius:10px;color:#ffb4b4">${String(message||'Unknown startup error')}</pre><button onclick="location.reload()" style="padding:10px 16px;border-radius:10px;border:0;cursor:pointer">Reload</button></div></div>`};
+      window.__forgeBootError=show;
+      window.addEventListener('error',(e)=>show(e.error?.stack||e.message));
+      window.addEventListener('unhandledrejection',(e)=>show(e.reason?.stack||e.reason));
+      if('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).catch(()=>{});
+      if('caches' in window) caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});
+      setTimeout(()=>{if(!document.querySelector('.app-header')&&!document.querySelector('.setup-modal')) show('The app file loaded too slowly or did not execute.');},10000);
+
+      const hasSave = () => {
+        try { const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); return Boolean(saved?.started); } catch { return false; }
+      };
+      const updateContinue = () => {
+        if (continueBtn) continueBtn.style.display = hasSave() ? '' : 'none';
+      };
+      updateContinue();
+      const hideTitle = () => {
+        title.classList.add('hidden');
+        title.setAttribute('aria-hidden','true');
+      };
+      const showTitle = () => {
+        title.classList.remove('hidden');
+        title.setAttribute('aria-hidden','false');
+        updateContinue();
+      };
+      window.CommanderForgeTitle = { show: showTitle, hide: hideTitle };
+      const openHelp = () => { help.classList.add('open'); help.setAttribute('aria-hidden','false'); };
+      const closeHelp = () => { help.classList.remove('open'); help.setAttribute('aria-hidden','true'); };
+      help.addEventListener('click', (e) => {
+        const closeButton = e.target.closest?.('[data-title-action="close-help"]');
+        if (closeButton || e.target === help) closeHelp();
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (tutorial?.classList.contains('open')) closeCommanderTutorial(); else closeHelp(); } });
+
+      let titleLaunchId = 0;
+      function waitFor(condition, callback, timeout=12000, launchId=null) {
+        const start = Date.now();
+        const tick = () => {
+          let result = null;
+          try { result = condition(); } catch {}
+          if (launchId !== null && launchId !== titleLaunchId) return;
+          if (result) return callback(result);
+          if (Date.now() - start > timeout) return callback(null);
+          setTimeout(tick, 120);
+        };
+        tick();
+      }
+      function clickWhenReady(selector, timeout=12000) {
+        waitFor(() => document.querySelector(selector), (el) => el && el.click(), timeout);
+      }
+      function launch(mode) {
+        const launchId = ++titleLaunchId;
+        hideTitle();
+        if (mode === 'continue') {
+          clickWhenReady('[data-action="close-setup"]', 3000);
+          return;
+        }
+        if (mode === 'solo') {
+          window.__forgeSetupModeLock = mode;
+          waitFor(() => window.CommanderForgeMode?.select, (select) => select?.(mode), 6000, launchId);
+          return;
+        }
+        if (mode === 'settings') clickWhenReady('[data-action="open-settings"]', 6000);
+      }
+
+
+      const tutorial = document.getElementById('commander-tutorial');
+      const tutorialNav = document.getElementById('commander-tutorial-nav');
+      const tutorialContent = document.getElementById('commander-tutorial-content');
+      const tutorialProgressBar = document.getElementById('tutorial-progress-bar');
+      const tutorialProgressLabel = document.getElementById('tutorial-progress-label');
+      const commanderLessons = [
+        {
+          title: 'Commander in 60 seconds',
+          html: `<h2>Commander in 60 seconds</h2><p class="tutorial-lead">Magic is a strategy card game. You spend mana to cast spells, build a battlefield, attack opponents, and react to what they do. Commander adds a legendary leader and special deck-building rules.</p><div class="tutorial-rule"><strong>Your basic goal</strong>Be the last player left in the game. Most often that means reducing opponents from 40 life to 0, but Commander has several other loss conditions.</div><div class="tutorial-grid"><div class="tutorial-mini-card"><h4>40 life</h4><p>Commander normally starts each player at 40 life.</p></div><div class="tutorial-mini-card"><h4>21 commander damage</h4><p>21 combat damage from the same commander causes that player to lose.</p></div><div class="tutorial-mini-card"><h4>10 poison</h4><p>Ten poison counters causes a player to lose.</p></div><div class="tutorial-mini-card"><h4>Empty library</h4><p>If you must draw a card from an empty library, you lose the game.</p></div></div><div class="tutorial-example"><strong>Think of Commander like this</strong>Your commander is the centerpiece of your deck, but you still win through normal Magic decisions: mana, cards, combat, timing, and knowing when to interact.</div>`
+        },
+        {
+          title: 'Build a Commander deck',
+          html: `<h2>Build a Commander deck</h2><p class="tutorial-lead">A normal Commander deck contains exactly <strong>100 cards including the commander</strong>.</p><ul><li>Usually you choose a legendary creature as your commander. Some cards specifically say they can be your commander.</li><li>The other 99 cards form your library.</li><li>Except for basic lands and cards that explicitly allow more copies, cards are singleton: normally only one card with a given English name.</li><li>Every card must fit your commander's <strong>color identity</strong>.</li></ul><h3>Color identity</h3><p>Look at colored mana symbols in the commander's mana cost and rules text, plus any color indicator. Those colors define what your deck may contain.</p><div class="tutorial-example"><strong>Example</strong>A blue-black commander can use blue cards, black cards, blue-black cards, and colorless cards. It cannot include a card whose color identity contains red, green, or white.</div><div class="tutorial-warning"><strong>Color is not always the same as color identity</strong>A colorless-looking card can still have a colored mana symbol in its rules text, which can matter for Commander deck construction.</div>`
+        },
+        {
+          title: 'Learn the zones',
+          html: `<h2>Learn the game zones</h2><div class="tutorial-grid"><div class="tutorial-mini-card"><h4>Library</h4><p>Your face-down deck. You normally draw from the top.</p></div><div class="tutorial-mini-card"><h4>Hand</h4><p>Your private cards. Opponents normally know how many cards you have, not what they are.</p></div><div class="tutorial-mini-card"><h4>Battlefield</h4><p>Where permanents such as creatures, lands, artifacts, enchantments, battles, and planeswalkers exist.</p></div><div class="tutorial-mini-card"><h4>Graveyard</h4><p>Your face-up discard pile. Instants and sorceries usually go here after resolving.</p></div><div class="tutorial-mini-card"><h4>Exile</h4><p>A separate public zone used by effects that exile cards.</p></div><div class="tutorial-mini-card"><h4>Command zone</h4><p>Your commander begins here and can normally be cast from here.</p></div><div class="tutorial-mini-card"><h4>Stack</h4><p>Where spells and most abilities wait to resolve. The newest object resolves first.</p></div></div><div class="tutorial-rule"><strong>Public vs. private information</strong>Battlefields, graveyards, exile, the stack, and most revealed cards are public. Hands and library order are normally private unless an effect reveals or lets a player look at them.</div>`
+        },
+        {
+          title: 'Start the game & mulligan',
+          html: `<h2>Start the game and mulligan</h2><ol><li>Put your commander face up in the command zone.</li><li>Shuffle your 99-card library.</li><li>Draw seven cards.</li><li>Decide whether to keep or mulligan.</li></ol><h3>Commander mulligans</h3><p>Commander commonly uses the London mulligan with a free first mulligan in multiplayer: you redraw seven, then after additional mulligans you put a number of cards on the bottom equal to the non-free mulligans you took.</p><div class="tutorial-example"><strong>Beginner keep guideline</strong>A hand with roughly 2–4 lands, something useful to cast early, and colors that let you cast your spells is usually much safer than a hand full of expensive cards.</div><h3>Who draws first?</h3><div class="tutorial-rule"><strong>Two-player game</strong>The starting player skips the draw step of their first turn. Commander Lab follows this on its solo test table.</div><div class="tutorial-rule"><strong>Free-for-all multiplayer with 3+ players</strong>No player skips their first draw step.</div>`
+        },
+        {
+          title: 'Mana, lands & costs',
+          html: `<h2>Mana, lands, and paying costs</h2><p class="tutorial-lead">Mana is the resource you spend to cast spells and activate many abilities.</p><ul><li>You normally may <strong>play one land during your own turn</strong>, during a main phase while the stack is empty and you have priority.</li><li>Playing a land is a special action, not casting a spell. It does not use the stack.</li><li>You are never required to play a land.</li><li>Some cards let you play additional lands.</li><li>An effect that says “put a land onto the battlefield” is not the same as your normal land play and does not use that land-play allowance.</li></ul><h3>Reading a mana cost</h3><p>Colored symbols require that color. A number such as {3} means that much generic mana and can usually be paid with mana of any type. Some cards have hybrid, Phyrexian, X, or alternative costs.</p><div class="tutorial-example"><strong>Example</strong>A spell costing {2}{U}{B} needs four total mana: at least one blue, at least one black, and two additional mana.</div><div class="tutorial-check"><strong>Quick check</strong>If you played a land in your first main phase, can you normally play another in your second main phase? <em>No.</em> You already used your land play for the turn.</div>`
+        },
+        {
+          title: 'Your turn step by step',
+          html: `<h2>Your turn step by step</h2><div class="tutorial-sequence"><span>Untap</span><span>Upkeep</span><span>Draw</span><span>Main 1</span><span>Combat</span><span>Main 2</span><span>End</span><span>Cleanup</span></div><h3>Beginning phase</h3><p><strong>Untap:</strong> untap your permanents. Players normally do not get priority here. <strong>Upkeep:</strong> upkeep triggers happen. <strong>Draw:</strong> draw one card unless a rule or effect says otherwise.</p><h3>Main phases</h3><p>You can normally cast sorceries, creatures, artifacts, enchantments, planeswalkers, and battles during your own main phase when the stack is empty. You may also use your normal land play.</p><h3>Combat</h3><p>Choose attackers, opponents choose blockers, then combat damage is dealt. There are priority windows between the major combat steps.</p><h3>End and cleanup</h3><p>“At the beginning of the end step” triggers happen in the end step. During cleanup, damage marked on creatures is removed and the active player normally discards down to their maximum hand size, usually seven.</p>`
+        },
+        {
+          title: 'Casting, timing & the stack',
+          html: `<h2>Casting spells, timing, and the stack</h2><p class="tutorial-lead">Most spells and non-mana abilities do not happen immediately. They go onto the <strong>stack</strong>, giving players a chance to respond.</p><h3>Last in, first out</h3><div class="tutorial-example"><strong>Example</strong>You cast a creature. Your opponent casts a counterspell in response. The counterspell is above the creature on the stack, so the counterspell resolves first.</div><h3>Instants vs. sorcery timing</h3><ul><li><strong>Instant:</strong> can usually be cast whenever you have priority.</li><li><strong>Sorcery:</strong> normally only during your own main phase while the stack is empty.</li><li>Cards with <strong>flash</strong> can usually be cast with instant timing.</li></ul><h3>Priority</h3><p>Priority is the rules system that determines who may act. After someone acts, other players get opportunities to respond. If everyone passes in succession while something is on the stack, the top object resolves. If everyone passes with the stack empty, the game moves to the next step or phase.</p><div class="tutorial-rule"><strong>Mana abilities</strong>Most mana abilities resolve immediately and do not use the stack, which is why tapping a normal land for mana usually cannot be “responded to” as a separate stack object.</div>`
+        },
+        {
+          title: 'Combat from start to finish',
+          html: `<h2>Combat from start to finish</h2><ol><li><strong>Beginning of combat:</strong> players can act before attackers are chosen.</li><li><strong>Declare attackers:</strong> the active player chooses which eligible creatures attack and whom they attack.</li><li><strong>Declare blockers:</strong> defending players choose legal blockers.</li><li><strong>Combat damage:</strong> attacking and blocking creatures deal combat damage.</li><li><strong>End of combat:</strong> final combat triggers and responses happen.</li></ol><h3>Important basics</h3><ul><li>Attacking normally taps a creature.</li><li>A creature with summoning sickness normally cannot attack or use an ability with {T} or {Q} unless it has haste.</li><li>An unblocked attacker deals combat damage to the player, planeswalker, or battle it attacked.</li><li>A blocked creature normally deals damage to blockers rather than the defending player unless it has trample or another effect changes this.</li></ul><div class="tutorial-example"><strong>Trading creatures</strong>If your 2/2 blocks an attacking 2/2, both normally deal 2 damage to each other at the same time and both die from lethal damage.</div><div class="tutorial-warning"><strong>Commander damage</strong>Only combat damage dealt by a commander counts toward the special 21-damage loss rule. Ability damage from that commander does not.</div>`
+        },
+        {
+          title: 'Common keyword abilities',
+          html: `<h2>Common keyword abilities</h2><div class="tutorial-grid"><div class="tutorial-mini-card"><h4>Flying</h4><p>Can normally be blocked only by creatures with flying or reach.</p></div><div class="tutorial-mini-card"><h4>Reach</h4><p>Allows a creature to block creatures with flying.</p></div><div class="tutorial-mini-card"><h4>Trample</h4><p>After assigning lethal damage to blockers, excess combat damage can be assigned to what was attacked.</p></div><div class="tutorial-mini-card"><h4>Deathtouch</h4><p>Any amount of damage from that source is lethal to a creature for lethal-damage purposes.</p></div><div class="tutorial-mini-card"><h4>Lifelink</h4><p>Damage dealt by that source causes its controller to gain that much life at the same time.</p></div><div class="tutorial-mini-card"><h4>Vigilance</h4><p>Attacking does not cause the creature to tap.</p></div><div class="tutorial-mini-card"><h4>Haste</h4><p>Ignores the creature’s normal summoning-sickness restrictions for attacking and {T}/{Q} abilities.</p></div><div class="tutorial-mini-card"><h4>Menace</h4><p>Cannot be blocked except by two or more creatures.</p></div><div class="tutorial-mini-card"><h4>First strike</h4><p>Deals combat damage in the first-strike damage step before creatures without first/double strike.</p></div><div class="tutorial-mini-card"><h4>Double strike</h4><p>Deals combat damage in both the first-strike and regular combat-damage steps.</p></div><div class="tutorial-mini-card"><h4>Hexproof</h4><p>An opponent cannot target that permanent/player with spells or abilities they control.</p></div><div class="tutorial-mini-card"><h4>Ward</h4><p>When an opponent targets it, that spell or ability is countered unless the ward cost is paid.</p></div><div class="tutorial-mini-card"><h4>Indestructible</h4><p>Destroy effects and lethal damage do not destroy it. Sacrifice, exile, and toughness 0 or less can still remove it.</p></div><div class="tutorial-mini-card"><h4>Defender</h4><p>That creature normally cannot attack.</p></div></div><div class="tutorial-warning"><strong>Protection is broader</strong>Protection from a quality can stop damage, enchanting/equipping, blocking, and targeting from sources with that quality. Read the exact protection wording.</div>`
+        },
+        {
+          title: 'Abilities, triggers & targets',
+          html: `<h2>Abilities, triggers, and targets</h2><h3>Three common ability types</h3><ul><li><strong>Activated:</strong> written as “cost: effect.” You choose to activate it and pay the cost.</li><li><strong>Triggered:</strong> usually begins with “when,” “whenever,” or “at.” It triggers automatically when its event happens.</li><li><strong>Static:</strong> simply remains true while the ability functions, such as an anthem giving your creatures +1/+1.</li></ul><h3>Targets</h3><p>If a spell or ability uses the word <strong>target</strong>, you choose legal targets as it goes onto the stack. If all of its targets become illegal before it resolves, it does not resolve and none of its effects happen.</p><div class="tutorial-example"><strong>Example</strong>You cast “destroy target creature” at a creature. The opponent gives it hexproof in response. Your spell’s target is now illegal, so the destroy spell will not destroy it.</div><h3>Costs cannot normally be interrupted</h3><p>Once a player begins legally casting a spell or activating an ability, paying its costs—including tapping or sacrificing something required as a cost—happens before opponents get priority to respond.</p>`
+        },
+        {
+          title: 'Commander-specific rules',
+          html: `<h2>The rules that make Commander different</h2><h3>Command zone and commander tax</h3><p>You may normally cast your commander from the command zone. Each time you cast that same commander from the command zone after the first, it costs an additional <strong>{2}</strong> for each previous command-zone cast that game.</p><div class="tutorial-example"><strong>Example</strong>If your commander normally costs {2}{U}{B}, its first command-zone cast costs that. The next costs {4}{U}{B}; the next costs {6}{U}{B}, assuming no other cost changes.</div><h3>When your commander changes zones</h3><p>If your commander is put into your graveyard or exile, you get an opportunity to move it to the command zone as a state-based action. If it would go to your hand or library, you may put it into the command zone instead.</p><h3>Commander damage</h3><p>Track combat damage from each individual commander separately. A player who has been dealt 21 or more combat damage by the same commander over the game loses.</p><div class="tutorial-rule"><strong>Tax follows command-zone casts</strong>If you cast your commander from your hand or graveyard because another effect allows it, that cast does not itself add another commander tax. Tax counts previous times it was cast from the command zone.</div>`
+        },
+        {
+          title: 'Tokens, counters & attachments',
+          html: `<h2>Tokens, counters, Equipment, and Auras</h2><h3>Tokens</h3><p>Tokens are permanents created by effects. A token can die or be exiled, but once it leaves the battlefield it ceases to exist shortly afterward as a state-based action. It cannot remain in a graveyard or hand like a normal card.</p><h3>Counters</h3><p>Counters modify or track objects and players. Examples include +1/+1 counters, -1/-1 counters, loyalty, charge, page, stun, shield, poison, and many set-specific counters. A counter is not the same thing as a temporary “gets +1/+1 until end of turn” effect.</p><h3>Equipment</h3><p>Equipment is normally an artifact that stays on the battlefield. Its equip ability usually works only at sorcery speed unless something says otherwise. If the equipped creature leaves, the Equipment stays.</p><h3>Auras</h3><p>Auras enchant something specified by their “enchant” ability. If an Aura is on an illegal object or is no longer attached to anything it can enchant, state-based actions normally put it into its owner’s graveyard.</p><div class="tutorial-check"><strong>Commander Lab tip</strong>Use the counter/keyword controls for effects the app cannot infer automatically, and use predefined tokens when a card creates a named token.</div>`
+        },
+        {
+          title: 'State-based actions & dying',
+          html: `<h2>State-based actions: the automatic cleanup rules</h2><p>Magic repeatedly checks certain game conditions whenever a player would receive priority. These checks are called <strong>state-based actions</strong>.</p><p>Important beginner examples include:</p><ul><li>A creature with damage marked on it greater than or equal to its toughness is destroyed (unless indestructible applies).</li><li>A creature with toughness 0 or less is put into its owner’s graveyard. Indestructible does not save it.</li><li>A player with 0 or less life loses.</li><li>A player with 10 or more poison counters loses.</li><li>A token outside the battlefield ceases to exist.</li><li>+1/+1 and -1/-1 counters on the same permanent cancel each other in matching pairs.</li></ul><div class="tutorial-example"><strong>“Dies” has a precise meaning</strong>A creature dies when it is put into a graveyard from the battlefield. Exiling or returning a creature to hand does not count as dying.</div>`
+        },
+        {
+          title: 'Your first real game plan',
+          html: `<h2>A simple plan for your first Commander game</h2><ol><li><strong>Develop mana.</strong> Play lands when useful and cast ramp so you can do more later.</li><li><strong>Build your engine.</strong> Use cards that draw, make tokens, recur cards, or support your commander.</li><li><strong>Do not spend every resource immediately.</strong> Leaving mana or blockers available can protect you.</li><li><strong>Read the whole battlefield.</strong> Ask what can attack you, what can remove your important cards, and which permanent is generating the most value.</li><li><strong>Attack when it helps.</strong> You do not need to wait for a perfect lethal attack. Safe damage, profitable trades, and commander damage matter.</li><li><strong>Use interaction on things that matter.</strong> Saving removal for a true threat is often better than killing the first creature you see.</li></ol><div class="tutorial-rule"><strong>Before ending your turn, ask:</strong> Did I use my mana well? Did I play a land if I wanted to? Do I need blockers? Is there something I should hold mana to answer? Do I need to discard down to my maximum hand size?</div><div class="tutorial-example"><strong>You are ready to practice</strong>Load two decks in Solo Practice. Play both sides slowly. When something is unclear, select the card, read its Oracle text, and use the Coach as advice rather than as a substitute for reading the board.</div><div class="tutorial-warning"><strong>Rules note</strong>This tutorial teaches the core rules needed for normal Commander play. Magic has many card-specific exceptions; when a card directly contradicts a normal rule, the card usually wins. The official Comprehensive Rules are the final reference for edge cases.</div>`
+        }
+      ];
+      let tutorialStep = 0;
+      function renderCommanderTutorial() {
+        const total = commanderLessons.length;
+        tutorialStep = Math.max(0, Math.min(total - 1, tutorialStep));
+        tutorialNav.innerHTML = commanderLessons.map((lesson, index) => `<button type="button" class="${index === tutorialStep ? 'active' : ''}" data-tutorial-step="${index}"><span class="lesson-number">${index + 1}</span><span class="lesson-title">${lesson.title}</span></button>`).join('');
+        tutorialContent.innerHTML = commanderLessons[tutorialStep].html;
+        tutorialContent.scrollTop = 0;
+        tutorialProgressBar.style.width = `${((tutorialStep + 1) / total) * 100}%`;
+        tutorialProgressLabel.textContent = `Lesson ${tutorialStep + 1} of ${total} · ${commanderLessons[tutorialStep].title}`;
+        tutorial.querySelector('[data-tutorial-action="previous"]').disabled = tutorialStep === 0;
+        tutorial.querySelector('[data-tutorial-action="next"]').textContent = tutorialStep === total - 1 ? 'Start over' : 'Next ›';
+        requestAnimationFrame(() => tutorialNav.querySelector('.active')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }));
+      }
+      let returnToInteractiveAfterRules = false;
+      function openCommanderTutorial(returnToInteractive=false) {
+        returnToInteractiveAfterRules = Boolean(returnToInteractive);
+        tutorialStep = Number(localStorage.getItem('mtg-codex-commander-lab-tutorial-step') || 0);
+        renderCommanderTutorial();
+        tutorial.classList.add('open');
+        tutorial.setAttribute('aria-hidden','false');
+      }
+      function closeCommanderTutorial() {
+        localStorage.setItem('mtg-codex-commander-lab-tutorial-step', String(tutorialStep));
+        tutorial.classList.remove('open');
+        tutorial.setAttribute('aria-hidden','true');
+        if(returnToInteractiveAfterRules){
+          returnToInteractiveAfterRules=false;
+          interactiveTutorial.classList.add('open');
+          interactiveTutorial.setAttribute('aria-hidden','false');
+          renderInteractiveTutorial();
+        }
+      }
+      tutorial.addEventListener('click', (e) => {
+        const stepButton = e.target.closest?.('[data-tutorial-step]');
+        if (stepButton) { tutorialStep = Number(stepButton.dataset.tutorialStep || 0); renderCommanderTutorial(); return; }
+        const action = e.target.closest?.('[data-tutorial-action]')?.dataset.tutorialAction;
+        if (!action && e.target === tutorial) return closeCommanderTutorial();
+        if (action === 'close') return closeCommanderTutorial();
+        if (action === 'previous') { tutorialStep -= 1; renderCommanderTutorial(); return; }
+        if (action === 'next') { tutorialStep = tutorialStep === commanderLessons.length - 1 ? 0 : tutorialStep + 1; renderCommanderTutorial(); return; }
+        if (action === 'practice') { returnToInteractiveAfterRules=false; closeCommanderTutorial(); launch('solo'); }
+      });
+
+
+      // 5.32 interactive tutorial: a small deterministic rules trainer that does not alter saved games.
+      const interactiveTutorial = document.getElementById('interactive-tutorial');
+      const itBody = document.getElementById('it-body');
+      const itSubtitle = document.getElementById('it-header-subtitle');
+      const TUTORIAL_VARIANTS = [
+        { dork:['Elvish Mystic','{G}','Creature — Elf Druid','{T}: Add {G}.','1','1'], bear:['Grizzly Bears','{1}{G}','Creature — Bear','','2','2'], removal:['Pacifism','{1}{W}','Enchantment — Aura','Enchant creature. Enchanted creature can’t attack or block.','',''] },
+        { dork:['Llanowar Elves','{G}','Creature — Elf Druid','{T}: Add {G}.','1','1'], bear:['Runeclaw Bear','{1}{G}','Creature — Bear','','2','2'], removal:['Planar Disruption','{1}{W}','Enchantment — Aura','Enchant creature, planeswalker, or artifact. Enchanted permanent can’t attack or block, and its activated abilities can’t be activated.','',''] },
+        { dork:['Fyndhorn Elves','{G}','Creature — Elf Druid','{T}: Add {G}.','1','1'], bear:['Balduvian Bears','{1}{G}','Creature — Bear','','2','2'], removal:['Pacifism','{1}{W}','Enchantment — Aura','Enchant creature. Enchanted creature can’t attack or block.','',''] },
+      ];
+      const TC = {
+        forest:(id='forest')=>({id,name:'Forest',cost:'',type:'Basic Land — Forest',text:'{T}: Add {G}.',role:'forest'}),
+        plains:(id='plains')=>({id,name:'Plains',cost:'',type:'Basic Land — Plains',text:'{T}: Add {W}.',role:'plains'}),
+        mountain:(id='mountain')=>({id,name:'Mountain',cost:'',type:'Basic Land — Mountain',text:'{T}: Add {R}.',role:'mountain'}),
+        swamp:(id='swamp')=>({id,name:'Swamp',cost:'',type:'Basic Land — Swamp',text:'{T}: Add {B}.',role:'swamp'}),
+        fromTuple:(id,tuple,role)=>({id,name:tuple[0],cost:tuple[1],type:tuple[2],text:tuple[3],power:tuple[4],toughness:tuple[5],role}),
+        growth:(id='growth')=>({id,name:'Giant Growth',cost:'{G}',type:'Instant',text:'Target creature gets +3/+3 until end of turn.',role:'growth'}),
+        angel:(id='angel')=>({id,name:'Serra Angel',cost:'{3}{W}{W}',type:'Creature — Angel',text:'Flying, vigilance',power:'4',toughness:'4',role:'angel'}),
+        commander:()=>({id:'jasmine',name:'Jasmine Boreal',cost:'{3}{G}{W}',type:'Legendary Creature — Human',text:'A straightforward commander for training.',power:'4',toughness:'5',role:'commander'}),
+        arsonist:()=>({id:'arsonist',name:'Goblin Arsonist',cost:'{R}',type:'Creature — Goblin Shaman',text:'When this dies, it can deal 1 damage to any target.',power:'1',toughness:'1',role:'arsonist'}),
+        piker:()=>({id:'piker',name:'Goblin Piker',cost:'{1}{R}',type:'Creature — Goblin Warrior',text:'',power:'2',toughness:'1',role:'piker'}),
+        hill:()=>({id:'hill',name:'Hill Giant',cost:'{3}{R}',type:'Creature — Giant',text:'',power:'3',toughness:'3',role:'hill'}),
+        flyer:()=>({id:'flyer',name:'Air Elemental',cost:'{3}{U}{U}',type:'Creature — Elemental',text:'Flying',power:'4',toughness:'4',role:'flyer'}),
+        murder:()=>({id:'murder',name:'Murder',cost:'{1}{B}{B}',type:'Instant',text:'Destroy target creature.',role:'murder'}),
+        oppBear:()=>({id:'oppbear',name:'Bear Cub',cost:'{1}{G}',type:'Creature — Bear',text:'',power:'2',toughness:'2',role:'oppbear'}),
+      };
+      let it = {screen:'hub'};
+      let itDrag = null;
+      let itSuppressClickUntil = 0;
+      const itCardInspector = document.getElementById('it-card-inspector');
+      const itCardInspectorCard = document.getElementById('it-card-inspector-card');
+      const itDelay = (ms)=>new Promise(resolve=>setTimeout(resolve,ms));
+      function freshCard(card, extra={}) { return {...card,tapped:false,sick:false,attacking:false,blocking:false,pacified:false,...extra}; }
+      function shuffled(items){ const out=[...items]; for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];} return out; }
+      function tutorialVariant(){ return TUTORIAL_VARIANTS[Math.floor(Math.random()*TUTORIAL_VARIANTS.length)]; }
+      function tutorialToast(message){ it.feedback=message; renderInteractiveTutorial(); }
+      function findItCard(id){ for(const side of ['player','opponent']) for(const zone of ['hand','battlefield','lands','graveyard']){ const found=it[side]?.[zone]?.find(c=>c.id===id); if(found) return {side,zone,card:found}; } if(it.player?.commander?.id===id) return {side:'player',zone:'command',card:it.player.commander}; return null; }
+      function moveItCard(side,from,to,id,extra={}){ const source=it[side][from]; const index=source.findIndex(c=>c.id===id); if(index<0)return null; const [card]=source.splice(index,1); Object.assign(card,extra); it[side][to].push(card); return card; }
+      function itLand(id,name,role){ const c=name==='Plains'?TC.plains(id):name==='Mountain'?TC.mountain(id):name==='Swamp'?TC.swamp(id):TC.forest(id); c.role=role||c.role; return freshCard(c); }
+      function tutorialBadOpeningHand(){
+        const patterns=[
+          ()=>({label:'Too little mana',reason:'This hand has only one land and most of its spells cost three or more mana. You could easily spend several turns unable to cast anything.',hand:[
+            itLand('m1-forest','Forest','mulligan-land'),freshCard(TC.angel('m1-angel')),freshCard({id:'m1-dreadmaw',name:'Colossal Dreadmaw',cost:'{4}{G}{G}',type:'Creature — Dinosaur',text:'Trample',power:'6',toughness:'6',role:'mulligan-card'}),freshCard({id:'m1-wurm',name:'Siege Wurm',cost:'{5}{G}{G}',type:'Creature — Wurm',text:'Convoke. Trample',power:'5',toughness:'5',role:'mulligan-card'}),freshCard({id:'m1-overrun',name:'Overrun',cost:'{2}{G}{G}{G}',type:'Sorcery',text:'Creatures you control get +3/+3 and gain trample until end of turn.',role:'mulligan-card'}),freshCard({id:'m1-overseer',name:'Inspiring Overseer',cost:'{2}{W}',type:'Creature — Angel Cleric',text:'Flying. When this enters, you gain 1 life and draw a card.',power:'2',toughness:'1',role:'mulligan-card'}),freshCard({id:'m1-pacifism',name:'Pacifism',cost:'{1}{W}',type:'Enchantment — Aura',text:'Enchant creature. Enchanted creature can’t attack or block.',role:'mulligan-card'})]}),
+          ()=>({label:'Too many lands',reason:'Six lands gives you plenty of mana eventually, but this hand has almost nothing useful to do in the early turns. You are very likely to fall behind.',hand:[
+            itLand('m2-f1','Forest','mulligan-land'),itLand('m2-f2','Forest','mulligan-land'),itLand('m2-f3','Forest','mulligan-land'),itLand('m2-p1','Plains','mulligan-land'),itLand('m2-p2','Plains','mulligan-land'),itLand('m2-p3','Plains','mulligan-land'),freshCard(TC.angel('m2-angel'))]}),
+          ()=>({label:'Wrong colors',reason:'This hand has lands, but they only make green mana while almost every spell in the hand needs white mana. Having enough lands is not enough if they cannot cast your spells.',hand:[
+            itLand('m3-f1','Forest','mulligan-land'),itLand('m3-f2','Forest','mulligan-land'),itLand('m3-f3','Forest','mulligan-land'),freshCard({id:'m3-pacifism',name:'Pacifism',cost:'{1}{W}',type:'Enchantment — Aura',text:'Enchant creature. Enchanted creature can’t attack or block.',role:'mulligan-card'}),freshCard(TC.angel('m3-angel')),freshCard({id:'m3-overseer',name:'Inspiring Overseer',cost:'{2}{W}',type:'Creature — Angel Cleric',text:'Flying. When this enters, you gain 1 life and draw a card.',power:'2',toughness:'1',role:'mulligan-card'}),freshCard({id:'m3-light',name:'Banishing Light',cost:'{2}{W}',type:'Enchantment',text:'When this enters, exile target nonland permanent an opponent controls until this leaves the battlefield.',role:'mulligan-card'})]})
+        ];
+        return patterns[Math.floor(Math.random()*patterns.length)]();
+      }
+      function tutorialCardImageUrl(card,version='small'){
+        const name=encodeURIComponent(String(card?.name||''));
+        return `https://api.scryfall.com/cards/named?exact=${name}&format=image&version=${encodeURIComponent(version)}`;
+      }
+      function buildBasicsState(){
+        const v=tutorialVariant();
+        const practiceSecondHand=[
+          itLand('p-free-forest','Forest','mulligan-practice-land'),
+          itLand('p-free-plains','Plains','mulligan-practice-land'),
+          freshCard(TC.fromTuple('p-free-dork',v.dork,'mulligan-practice-card')),
+          freshCard(TC.fromTuple('p-free-bear',v.bear,'mulligan-practice-card')),
+          freshCard(TC.growth('p-free-growth')),
+          freshCard(TC.angel('p-free-angel')),
+          freshCard({id:'p-free-dreadmaw',name:'Colossal Dreadmaw',cost:'{4}{G}{G}',type:'Creature — Dinosaur',text:'Trample',power:'6',toughness:'6',role:'mulligan-practice-card'}),
+        ];
+        const finalHand=[
+          itLand('p-forest-1','Forest','first-land'),
+          itLand('p-plains-1','Plains','second-land'),
+          itLand('p-forest-extra','Forest','opening-extra-land'),
+          freshCard(TC.fromTuple('dork',v.dork,'dork')),
+          freshCard(TC.fromTuple('bear',v.bear,'bear')),
+          freshCard(TC.growth()),
+          freshCard(TC.angel()),
+        ];
+        const bad=tutorialBadOpeningHand();
+        it={screen:'basics',stage:'M0',variant:v,mulliganLesson:bad,practiceSecondHand:shuffled(practiceSecondHand),finalOpeningHand:shuffled(finalHand),mulligans:0,nonFreeMulligans:0,bottomedCards:[],turn:1,phase:'Pregame',busy:false,feedback:'',flashCardId:'',mana:{G:0,W:0},player:{name:'You',life:40,hand:shuffled(bad.hand),battlefield:[],lands:[],graveyard:[],commander:freshCard(TC.commander()),commanderCasts:0},opponent:{name:'Training Opponent',life:40,handCount:7,battlefield:[],lands:[],graveyard:[]}};
+      }
+      function buildGuidedState(){
+        const v=tutorialVariant();
+        it={screen:'guided',stage:'G0',variant:v,turn:5,phase:'Main 1',busy:false,feedback:'',flashCardId:'',mana:{G:0,W:0},player:{name:'You',life:30,hand:shuffled([
+          itLand('g-forest','Forest','guided-land'),
+          freshCard(TC.fromTuple('g-removal',v.removal,'guided-removal')),
+          freshCard(TC.growth('g-growth')),
+          freshCard(TC.angel('g-angel')),
+          freshCard({id:'g-flex',name:'Inspiring Overseer',cost:'{2}{W}',type:'Creature — Angel Cleric',text:'Flying. When this enters, you gain 1 life and draw a card.',power:'2',toughness:'1',role:'flex'}),
+        ]),battlefield:[freshCard(TC.fromTuple('g-dork',v.dork,'dork')),freshCard(TC.fromTuple('g-bear',v.bear,'guided-bear'))],lands:[1,2,3,4,5].map((n)=>itLand(`g-land-${n}`,n%3===0?'Plains':'Forest','guided-existing-land')),graveyard:[],commander:freshCard(TC.commander()),commanderCasts:0},opponent:{name:'Training Opponent',life:12,handCount:5,battlefield:[freshCard(TC.hill()),freshCard(TC.flyer())],lands:[1,2,3,4,5].map((n)=>itLand(`go-land-${n}`,n%3===0?'Swamp':'Mountain','opp-land')),graveyard:[]}};
+      }
+      function itStageNumber(){
+        const basics=['M0','M1','M2','M3','B0','B1','B2','B3','B4','B5','B6','B7','B8','B9','B10','B11','B12','B13','B14','B15','B16','B17','B18','B19','B20'];
+        const guided=['G0','G1','G1T','G2','G3','G4','G5','G6','G7','G8','G9','G10','G11','G12','G13','G14','G15'];
+        const list=it.screen==='guided'?guided:basics; return {index:Math.max(0,list.indexOf(it.stage)),total:list.length};
+      }
+      function itGuideData(){
+        const s=it.stage;
+        const guides={
+          M0:{eyebrow:'Pregame · Mulligan 0',title:'Would you keep this opening hand?',text:`Before turn 1, look at all seven cards. This example is a <strong>${it.mulliganLesson?.label||'risky hand'}</strong>. Decide whether you would keep it or take a mulligan.`,why:`${it.mulliganLesson?.reason||'This hand does not have a reliable early plan.'} For a new player, a useful first check is: do I have roughly 2–4 lands, the colors I need, and at least one useful early play?`,hint:'In multiplayer Commander, your first mulligan is free. You shuffle this hand back and draw a fresh seven.',buttons:[['Keep it','keep-bad','ghost'],['Mulligan','take-mulligan','primary']]},
+          M1:{eyebrow:'Pregame · Mulligan 1 · FREE',title:'Your free mulligan drew seven again',text:'This new hand is actually keepable: it has lands, both colors, and early plays. In a real game you could keep it.',why:'Multiplayer Commander gives you one free mulligan. That means your first mulligan still lets you keep seven cards. For this lesson, take one more mulligan so you can learn what happens after the free one.',hint:'The next mulligan is not free. You will still draw seven, but when you keep you must put one card on the bottom of your library.',buttons:[['Keep this hand','keep-free-hand','ghost'],['Mulligan again','take-second-mulligan','primary']]},
+          M2:{eyebrow:'Pregame · Mulligan 2',title:'Choose one card to put on the bottom',text:'You drew seven cards again. Because your first mulligan was free, this second mulligan counts as one non-free mulligan. When you keep, you must put <strong>one card</strong> from this seven on the bottom of your library.',why:'This is not a discard. The card does <strong>not</strong> go to your graveyard. It goes to the bottom of your library, so your opening hand will contain six cards.',hint:'Drag the card you least need early into the highlighted “Bottom of library” area. The expensive five-mana creature is a strong choice.'},
+          M3:{eyebrow:'Pregame · Keep 6',title:'That card went to the bottom — not the graveyard',text:`You now have ${it.player?.hand?.length||6} cards in your opening hand. The card you chose is still in your library, just on the bottom.`,why:'After one non-free mulligan, you begin with six cards. If you had taken another non-free mulligan, you would draw seven again and then put two cards on the bottom when you finally kept.',buttons:[['Keep this hand and start','keep-after-bottom','primary']]},
+          B0:{eyebrow:'Basics · Opening hand kept',title:'You are ready to start',text:'Your mulligan lesson is complete. Your commander begins in the command zone. Because this scripted training table is 1v1 and you are going first, you will skip the draw on turn 1.',why:'The tutorial used the multiplayer Commander free mulligan to teach the format, then made you practice the London mulligan bottom-card rule. Now the controls work like the normal table: click a card to inspect it; drag it to move or play it.',buttons:[['Begin your first turn','begin-basics','primary']]},
+          B1:{eyebrow:'Turn 1 · Main phase',title:'Play your first land',text:'Find the Forest in your hand and drag it from your hand into the highlighted Lands area. Playing a land does not use the stack, and you normally get one land play each turn.',why:'Lands are your main source of mana. You are allowed to play zero lands, but this hand has one you want to play.',hint:'The correct card is glowing. Click it if you want to read it; drag it when you are ready to play it.'},
+          B2:{eyebrow:'Mana',title:'Tap the Forest for green mana',text:'Click the Forest you just played to open the large card view and action menu, then choose Tap for mana. Tapping turns it sideways and adds one green mana.',why:'Mana pays costs. The {G} symbol on your one-mana creature requires green mana.',hint:'Click the glowing Forest, read it if you want, then use its Tap action.'},
+          B3:{eyebrow:'Casting a spell',title:`Cast ${it.variant?.dork?.[0]||'your mana creature'}`,text:'You now have {G} available. Drag the highlighted creature from your hand onto your battlefield to cast it. The tutorial will resolve the spell immediately.',why:'Creature spells normally can be cast during your main phase while the stack is empty.'},
+          B4:{eyebrow:'Creatures',title:'Try to attack with it',text:'Click your new creature to inspect it, then choose Attack from its action menu.',why:'It entered this turn, so summoning sickness prevents it from attacking or using a {T} ability unless it has haste.',hint:'Try it anyway—the tutorial will explain the rule.'},
+          B5:{eyebrow:'End of turn',title:'Pass the turn',text:'You have used your land and mana. End the turn and watch the opponent take its turn.',why:'The opponent is scripted, but it plays cards visibly so you can follow what is happening.',buttons:[['End turn','end-turn','primary']]},
+          B6:{eyebrow:'Turn 2',title:'Play a second land',text:'Your permanents untapped and you drew for turn. Drag the Plains from your hand into your Lands area.',why:'You may normally play one land on each of your own turns.'},
+          B7:{eyebrow:'Paying a cost',title:'Make two mana',text:'Click your Forest and Plains one at a time and use Tap for mana from each card’s action menu. The mana pool on this guide will show the mana you made.',why:'Your two-mana creature costs {1}{G}: one mana must be green and the other can be any type.',hint:'Click each glowing land and choose Tap for mana.'},
+          B8:{eyebrow:'Casting a creature',title:`Cast ${it.variant?.bear?.[0]||'your 2/2'}`,text:'You have enough mana. Drag the highlighted 2/2 creature from your hand onto your battlefield.',why:'The mana is spent as part of casting the spell, then the creature resolves onto the battlefield.'},
+          B9:{eyebrow:'Prepare to defend',title:'End your turn',text:'Your older mana creature can act now, but the 2/2 you just cast has summoning sickness. End the turn.',why:'On the opponent’s turn, you will get a chance to block.',buttons:[['End turn','end-turn','primary']]},
+          B10:{eyebrow:'Opponent combat',title:'Block the attacker',text:'The opponent attacked with a 1/1. Click your highlighted 2/2, then choose Block from its action menu.',why:'Blocked creatures deal combat damage to each other. Your 2/2 survives one damage and destroys the 1/1.'},
+          B11:{eyebrow:'Your combat',title:'Attack with your 2/2',text:'Your creature survived and all damage was removed at the end of the previous turn. Click it and choose Attack from its action menu.',why:'The opponent still has a 2/1 blocker, so watch what happens after blockers are declared.'},
+          B12:{eyebrow:'Instants & priority',title:'Use Giant Growth before damage',text:'The opponent blocked your 2/2 with a 2/1. Click Giant Growth to read it, then choose Cast / Use from its action menu.',why:'Instants can be cast during combat when you receive priority. Giant Growth makes your creature 5/5 for the turn, so it wins combat.'},
+          B13:{eyebrow:'Main phase 2',title:'Play the Forest you drew',text:'Combat is over, but you have not used your land play this turn. Drag the new Forest into your Lands area during your second main phase.',why:'Your one land play is for the entire turn, not separately for each main phase.'},
+          B14:{eyebrow:'Fast-forward',title:'Move to the Commander lesson',text:'Real Commander games take time to develop. We will jump ahead a couple of turns so you can practice casting your commander without waiting.',why:'The tutorial keeps the important game state but skips repetitive land drops.',buttons:[['Fast-forward','fast-forward','primary']]},
+          B15:{eyebrow:'Commander',title:'Cast Jasmine Boreal',text:'Drag your commander from the command zone onto your battlefield. The tutorial will auto-pay the five mana so you can focus on where commanders are cast from.',why:'Your commander starts in the command zone and can normally be cast from there.'},
+          B16:{eyebrow:'Opponent interaction',title:'End the turn',text:'Your commander is on the battlefield. Pass and watch the opponent respond.',why:'Commander does not make your creature immune to removal.',buttons:[['End turn','end-turn','primary']]},
+          B17:{eyebrow:'Commander zone choice',title:'Put your commander in the command zone',text:'Murder destroyed your commander. For this lesson, choose the command zone so you can practice commander tax.',why:'When your commander goes to the graveyard or exile, you get a chance to move it to the command zone.',buttons:[['Command Zone','commander-command','primary'],['Graveyard','commander-graveyard','ghost']]},
+          B18:{eyebrow:'Commander tax',title:'Move to your next turn',text:'Your commander has been cast from the command zone once. Its next command-zone cast costs an additional {2}.',why:'Commander tax counts previous times that commander was cast from the command zone.',buttons:[['Next turn','tax-next','primary']]},
+          B19:{eyebrow:'Commander tax',title:'Recast your commander for seven mana',text:'Jasmine normally costs five mana. The command-zone tax is now +{2}, so the tutorial has given you seven available lands.',why:'The extra cost increases by another {2} each time you cast that commander from the command zone.',hint:'Drag Jasmine from the command zone onto your battlefield.'},
+          B20:{eyebrow:'Basics complete',title:'Now play a short guided game',text:'You have practiced lands, mana, casting, summoning sickness, combat, blocking, instants, the command zone, and commander tax.',why:'The next section gives you less direct instruction. The opponent still follows a short script so the game reaches interesting decisions quickly.',buttons:[['Start guided game','start-guided','primary'],['Rules reference','rules-reference','ghost']]},
+          G0:{eyebrow:'Guided game · Turn 5',title:'The game has been fast-forwarded',text:'Both players started at 40 life. A few turns have passed. You are at 30 and your opponent is at 12. Start by developing your mana for this turn.',why:'Drag the land in your hand into your Lands area. From here, the guide will explain goals more than exact clicks.',hint:'Find the land yourself—nothing is highlighted this time.'},
+          G1:{eyebrow:'Read the battlefield',title:'Deal with the flying threat',text:'Your opponent has Air Elemental, a 4/4 with flying. Your ground creatures cannot block it. Drag the Aura from your hand onto your battlefield, then choose its target.',why:'Removal is often best saved for something that meaningfully threatens you.'},
+          G1T:{eyebrow:'Choose a target',title:'Target Air Elemental',text:'You cast the Aura. Now choose which opposing creature it should enchant.',why:'A spell or ability that uses the word “target” needs a legal target before it can resolve.',hint:'Click Air Elemental and choose it as the Aura target.'},
+          G2:{eyebrow:'Combat decision',title:'Would you attack the 2/2?',text:'The opponent still has an untapped 3/3 ground creature. Attacking your 2/2 alone would let them block and destroy it for free.',why:'You do not have to attack every turn. Keeping a creature back can be the stronger play.',buttons:[['Attack anyway','bad-attack','ghost'],['Hold it back','hold-back','primary']]},
+          G3:{eyebrow:'Pass with a plan',title:'End your turn',text:'You used your removal and kept a blocker. Pass the turn.',why:'You also still have Giant Growth, so untapped mana can matter on defense.',buttons:[['End turn','guided-end-1','primary']]},
+          G4:{eyebrow:'Opponent combat',title:'Block the 3/3',text:'The opponent attacked with Hill Giant. Click your 2/2 and choose Block from its action menu.',why:'Your creature would normally lose this combat, but you have an instant that can change the math.'},
+          G5:{eyebrow:'Combat trick',title:'Save your blocker with Giant Growth',text:'Before combat damage, click Giant Growth and choose Cast / Use from its action menu.',why:'Your 2/2 becomes 5/5 until end of turn and survives while destroying the 3/3 attacker.'},
+          G6:{eyebrow:'Your next turn',title:'Cast your commander',text:'Your lands untapped. Drag Jasmine Boreal from the command zone onto your battlefield.',why:'Now that the dangerous flyer is disabled and the ground attacker is gone, developing your commander is much safer.'},
+          G7:{eyebrow:'Combat',title:'Attack with your 2/2',text:'Your commander has summoning sickness, but the 2/2 has been under your control since an earlier turn. Click the 2/2 and choose Attack.',why:'The opponent has no creature that can legally block it right now.'},
+          G8:{eyebrow:'End the turn',title:'Pass to the opponent',text:'You dealt 2 damage and brought the opponent to 10.',why:'Your commander will be able to attack after you begin your next turn.',buttons:[['End turn','guided-end-2','primary']]},
+          G9:{eyebrow:'Turn 7',title:'Make another land drop',text:'You drew a Plains. Drag it into your Lands area so you have seven lands available.',why:'Continuing to make land drops lets you cast a large spell while still developing your board.'},
+          G10:{eyebrow:'Flying & vigilance',title:'Cast Serra Angel',text:'Drag Serra Angel from your hand onto your battlefield.',why:'Flying makes it difficult for ground creatures to block. Vigilance means it will not tap when it attacks.'},
+          G11:{eyebrow:'Multiple attackers',title:'Choose Jasmine and your 2/2 as attackers',text:'Click Jasmine and your 2/2 and use Attack on each card, then send the selected attack.',why:'Serra Angel just entered this turn, so it cannot attack yet. Jasmine and your older 2/2 can.',hint:'Select two attackers, then use the button below.',buttons:[['Send selected attackers','send-guided-attack','primary']]},
+          G12:{eyebrow:'Damage',title:'End the turn',text:'Your attack dealt 6 damage. The opponent is down to 4 life.',why:'You are one clean flying attack away from winning.',buttons:[['End turn','guided-end-3','primary']]},
+          G13:{eyebrow:'Opponent develops',title:'Your final turn begins',text:'The opponent played a 2/2 ground blocker. Your Serra Angel is now ready to attack.',why:'A normal ground creature cannot block a creature with flying unless it also has flying or reach.',buttons:[['Go to combat','go-final-combat','primary']]},
+          G14:{eyebrow:'Find lethal',title:'Attack with Serra Angel',text:'The opponent is at 4 life. Click Serra Angel and choose Attack to finish the game.',why:'Its 4 flying power is lethal, and the opponent’s ground blocker cannot block it.'},
+          G15:{eyebrow:'Victory',title:'You finished the guided game',text:'You just played through a shortened Commander game instead of only reading about one.',why:'You made land drops, managed mana, used removal, chose not to make a bad attack, blocked, used an instant, cast your commander, and found lethal through flying.',buttons:[['Practice in Commander Lab','open-solo','primary'],['Play tutorial again','restart-tutorial','ghost'],['Rules reference','rules-reference','ghost']]},
+        };
+        return guides[s]||guides.B0;
+      }
+      function itExpectedDrop(card,side,zone){
+        if(side!=='player')return null;
+        const s=it.stage;
+        if(s==='M2'&&zone==='hand')return 'bottom';
+        if((s==='B1'&&card.role==='first-land')||(s==='B6'&&card.role==='second-land')||(s==='B13'&&card.role==='third-land')||(s==='G0'&&card.role==='guided-land')||(s==='G9'&&card.role==='guided-land-2'))return 'lands';
+        if((s==='B3'&&card.role==='dork')||(s==='B8'&&card.role==='bear')||(s==='G1'&&card.role==='guided-removal')||(s==='G10'&&card.role==='angel'))return 'battlefield';
+        if((s==='B15'||s==='B19'||s==='G6')&&zone==='command'&&card.role==='commander')return 'battlefield';
+        return null;
+      }
+      function itLessonActionLabel(found){
+        if(!found||!cardIsValid(found.card,found.side,found.zone))return '';
+        const s=it.stage;
+        if(['B1','B3','B6','B8','B13','B15','B19','G0','G1','G6','G9','G10','M2'].includes(s))return '';
+        if(s==='B2'||s==='B7')return found.card.tapped?'Already tapped':'Tap for mana';
+        if(s==='B4'||s==='B11'||s==='G7'||s==='G11'||s==='G14')return found.card.attacking?'Stop attack':'Attack';
+        if(s==='B10'||s==='G4')return 'Block';
+        if(s==='B12'||s==='G5')return 'Cast / Use';
+        if(s==='G1T')return 'Choose as target';
+        return 'Use for lesson';
+      }
+      function closeItInspector(){
+        itCardInspector?.classList.remove('open');
+        itCardInspector?.setAttribute('aria-hidden','true');
+        if(itCardInspectorCard)itCardInspectorCard.innerHTML='';
+      }
+      function openItInspector(cardId){
+        const found=findItCard(cardId); if(!found||!itCardInspectorCard)return;
+        const card=found.card; const lessonAction=itLessonActionLabel(found); const expected=itExpectedDrop(card,found.side,found.zone);
+        const normalImage=tutorialCardImageUrl(card,'normal');
+        itCardInspectorCard.innerHTML=`
+          <header class="it-inspector-header"><div><span class="it-guide-eyebrow">${found.zone==='command'?'Command zone':found.zone}</span><h3>${card.name}</h3></div><button class="icon-btn" type="button" data-it-inspector="close" aria-label="Close card details">×</button></header>
+          <div class="it-inspector-grid">
+            <button type="button" class="it-inspector-image-button" data-card-zoom-src="${normalImage}" data-card-zoom-name="${card.name}" aria-label="Enlarge ${card.name}"><img class="it-inspector-image" src="${normalImage}" alt="${card.name}" /></button>
+            <div class="it-inspector-details"><div class="it-inspector-meta">${card.cost||''}${card.cost?' · ':''}${card.type||''}</div>${card.text?`<div class="it-inspector-oracle">${card.text}</div>`:''}${card.power!==undefined&&card.power!==''?`<div class="it-inspector-pt">${card.power}/${card.toughness}</div>`:''}
+              ${expected?`<div class="it-inspector-drag-note"><strong>To play/move this card:</strong> close this view and drag it to the highlighted ${expected==='bottom'?'Bottom of library':expected} area.</div>`:''}
+              <div class="it-inspector-actions"><h4>Card actions</h4>${lessonAction?`<button class="btn primary" type="button" data-it-inspector="lesson" data-card-id="${card.id}">${lessonAction}</button>`:''}<button class="btn ghost" type="button" disabled>Graveyard</button><button class="btn ghost" type="button" disabled>Exile</button><button class="btn ghost" type="button" disabled>Return to hand</button></div>
+              <p class="it-inspector-note">The normal Commander Lab card menu has full zone, counter, attachment, and keyword actions. During the tutorial, actions that would skip the lesson stay locked.</p>
+            </div>
+          </div>`;
+        itCardInspector?.classList.add('open'); itCardInspector?.setAttribute('aria-hidden','false');
+      }
+      function bottomTutorialCard(card){
+        if(!card||it.stage!=='M2')return;
+        if(card.role!=='angel'){
+          const reason=/Land/.test(card.type||'')?'That is legal in a real game, but cutting a land here makes this opening hand less reliable.':'That is legal, but this card helps your early turns more than the expensive Serra Angel.';
+          it.feedback=`${reason} Try dragging Serra Angel to the bottom for this teaching hand.`; renderInteractiveTutorial(); return;
+        }
+        const index=it.player.hand.findIndex(c=>c.id===card.id); if(index<0)return;
+        const [bottomed]=it.player.hand.splice(index,1); it.bottomedCards.push(bottomed); it.stage='M3';
+        it.feedback='Good choice. Serra Angel costs five mana, so the cheaper cards and lands are more useful in your opening turns. It went to the bottom of your library, not your graveyard.';
+        renderInteractiveTutorial();
+      }
+      async function handleItDrop(cardId,side,zone,dropZone){
+        const found=findItCard(cardId); if(!found||found.side!==side||found.zone!==zone)return;
+        const expected=itExpectedDrop(found.card,side,zone);
+        if(!expected){tutorialToast('This lesson is not asking you to drag that card right now. Click it to inspect its actions.');return;}
+        if(dropZone!==expected){tutorialToast(`Try dragging that card to the highlighted ${expected==='bottom'?'Bottom of library':expected} area.`);return;}
+        if(it.stage==='M2'){bottomTutorialCard(found.card);return;}
+        await handleItCard(cardId,side,zone);
+      }
+      function cardIsValid(card,side,zone){
+        const s=it.stage;
+        if(it.busy)return false;
+        if(s==='M2')return side==='player'&&zone==='hand';
+        if(s==='B1')return side==='player'&&zone==='hand'&&card.role==='first-land';
+        if(s==='B2')return side==='player'&&zone==='lands'&&card.role==='first-land';
+        if(s==='B3')return side==='player'&&zone==='hand'&&card.role==='dork';
+        if(s==='B4')return side==='player'&&zone==='battlefield'&&card.role==='dork';
+        if(s==='B6')return side==='player'&&zone==='hand'&&card.role==='second-land';
+        if(s==='B7')return side==='player'&&zone==='lands'&&!card.tapped;
+        if(s==='B8')return side==='player'&&zone==='hand'&&card.role==='bear';
+        if(s==='B10')return side==='player'&&zone==='battlefield'&&card.role==='bear';
+        if(s==='B11')return side==='player'&&zone==='battlefield'&&card.role==='bear';
+        if(s==='B12')return side==='player'&&zone==='hand'&&card.role==='growth';
+        if(s==='B13')return side==='player'&&zone==='hand'&&card.role==='third-land';
+        if(s==='B15'||s==='B19')return side==='player'&&zone==='command'&&card.role==='commander';
+        if(s==='G0')return side==='player'&&zone==='hand'&&card.role==='guided-land';
+        if(s==='G1')return side==='player'&&zone==='hand'&&card.role==='guided-removal';
+        if(s==='G1T')return side==='opponent'&&zone==='battlefield'&&card.role==='flyer';
+        if(s==='G4')return side==='player'&&zone==='battlefield'&&card.role==='guided-bear';
+        if(s==='G5')return side==='player'&&zone==='hand'&&card.role==='growth';
+        if(s==='G6')return side==='player'&&zone==='command'&&card.role==='commander';
+        if(s==='G7')return side==='player'&&zone==='battlefield'&&card.role==='guided-bear';
+        if(s==='G9')return side==='player'&&zone==='hand'&&card.role==='guided-land-2';
+        if(s==='G10')return side==='player'&&zone==='hand'&&card.role==='angel';
+        if(s==='G11')return side==='player'&&zone==='battlefield'&&(card.role==='commander'||card.role==='guided-bear');
+        if(s==='G14')return side==='player'&&zone==='battlefield'&&card.role==='angel';
+        return false;
+      }
+      function renderItCard(card,side,zone){
+        const valid=cardIsValid(card,side,zone); const classes=['it-card'];
+        if(valid)classes.push('valid'); if(card.tapped)classes.push('tapped'); if(card.attacking)classes.push('attacking'); if(card.blocking)classes.push('blocking'); if(card.sick)classes.push('sick'); if(card.pacified)classes.push('pacified'); if(it.flashCardId===card.id)classes.push('entering');
+        const image=tutorialCardImageUrl(card);
+        return `<button type="button" class="${classes.join(' ')}" data-it-card="${card.id}" data-it-side="${side}" data-it-zone="${zone}" aria-label="${card.name}. Click to inspect; drag when the guide asks you to play or move it." title="${card.name}"><span class="it-card-fallback"><span class="it-card-name">${card.name}</span>${card.cost?`<span class="it-card-cost">${card.cost}</span>`:''}<span class="it-card-type">${card.type||''}</span><span class="it-card-text">${card.text||''}</span>${card.power!==undefined&&card.power!==''?`<span class="it-card-pt">${card.power}/${card.toughness}</span>`:''}</span><img class="it-card-image" src="${image}" alt="${card.name}" draggable="false" decoding="async" onerror="this.remove()"/><span class="it-art-name">${card.name}</span></button>`;
+      }
+      function renderHiddenHand(count){ return Array.from({length:Math.min(7,count||0)},(_,i)=>`<div class="it-card it-card-back" aria-label="Hidden opponent card ${i+1}"></div>`).join(''); }
+      function renderItPlayer(side){
+        const p=it[side], opp=side==='opponent';
+        const hand=opp?renderHiddenHand(p.handCount):p.hand.map(c=>renderItCard(c,side,'hand')).join('');
+        const bf=p.battlefield.map(c=>renderItCard(c,side,'battlefield')).join('')||'<span class="it-zone-label">No creatures or permanents</span>';
+        const lands=p.lands.map(c=>renderItCard(c,side,'lands')).join('')||'<span class="it-zone-label">No lands</span>';
+        const command=!opp&&p.commander?`<div class="it-command-wrap">${renderItCard(p.commander,'player','command')}<span class="it-command-tax">Tax +${Math.max(0,(p.commanderCasts||0)*2)}</span></div>`:'';
+        const stats=`<div class="it-player-bar"><strong>${p.name}</strong><div class="it-stats"><span class="it-stat">Life ${p.life}</span>${!opp?`<span class="it-stat">Hand ${p.hand.length}</span><span class="it-stat">Mana ${Object.values(it.mana||{}).reduce((a,b)=>a+b,0)}</span>`:`<span class="it-stat">Hand ${p.handCount}</span>`}</div></div>`;
+        const handZone=`<div class="it-table-zone it-hand-zone"><div class="it-zone-label">${opp?'Hidden opponent hand':'Your hand'}</div><div class="it-row">${hand}</div></div>`;
+        const battlefieldZone=`<div class="it-table-zone it-battlefield-zone ${!opp?'it-drop-zone':''}" ${!opp?'data-it-drop-zone="battlefield"':''}><div class="it-zone-label">Creatures & other permanents</div><div class="it-battlefield">${bf}</div></div>`;
+        const resourceZone=`<div class="it-table-zone it-resource-zone"><div class="it-resource-main it-drop-zone" ${!opp?'data-it-drop-zone="lands"':''}><div class="it-zone-label">Lands</div><div class="it-land-row">${lands}</div></div>${command?`<div class="it-command-side"><div class="it-zone-label">Command zone</div>${command}</div>`:''}</div>`;
+        const bottomZone=!opp&&it.stage==='M2'?`<div class="it-bottom-zone it-drop-zone active" data-it-drop-zone="bottom"><strong>Bottom of library</strong><span>Drag 1 card here. It is not discarded.</span></div>`:'';
+        return opp
+          ? `<section class="it-player opponent">${stats}${handZone}${resourceZone}${battlefieldZone}</section>`
+          : `<section class="it-player you">${battlefieldZone}${resourceZone}${bottomZone}${handZone}${stats}</section>`;
+      }
+      function renderItGuide(){
+        const g=itGuideData(), prog=itStageNumber(); const pct=((prog.index+1)/prog.total)*100;
+        const mana=Object.entries(it.mana||{}).filter(([,v])=>v>0).map(([k,v])=>Array.from({length:v},()=>`<span class="it-mana">${k}</span>`).join('')).join('');
+        const buttons=(g.buttons||[]).map(([label,action,kind])=>`<button class="btn ${kind==='primary'?'primary':kind==='ghost'?'ghost':''}" data-it-action="${action}" ${it.busy?'disabled':''}>${label}</button>`).join('');
+        return `<aside class="it-guide"><div class="it-guide-scroll"><div class="it-guide-eyebrow">${g.eyebrow}</div><h3>${g.title}</h3><div class="it-progress"><span style="width:${pct}%"></span></div><p>${g.text}</p><div class="it-why"><strong>Why this matters</strong>${g.why}</div>${mana?`<div style="margin-top:10px"><div class="it-zone-label">Your mana pool</div><div class="it-mana-pool">${mana}</div></div>`:''}${g.hint?`<div class="it-guide-hint">${g.hint}</div>`:''}${it.feedback?`<div class="it-feedback">${it.feedback}</div>`:''}</div>${buttons?`<div class="it-guide-actions ${(g.buttons||[]).length===2?'two':''}">${buttons}</div>`:''}</aside>`;
+      }
+      function renderTutorialHub(){
+        itSubtitle.textContent='Learn by actually playing the cards.';
+        const completed=localStorage.getItem('mtg-codex-commander-lab-tutorial-complete')==='1';
+        itBody.innerHTML=`<div class="it-hub"><section class="it-hero"><h3>Learn Commander by playing it</h3><p>Instead of reading a wall of rules, you will control one deck while a scripted opponent plays the other side. The tutorial waits for you to make the important actions, explains what just happened, then finishes with a short guided practice game. Curated opening hands vary between runs so it does not feel exactly the same every time.</p></section><div class="it-course-grid"><article class="it-course-card"><strong>1. Interactive basics · ~6–9 min</strong><p>Start by judging an opening hand and taking a mulligan, then play lands, make mana, cast creatures, learn combat, use an instant, and practice the command zone and commander tax with real card images.</p><button class="btn primary" data-it-action="start-basics">${completed?'Replay interactive course':'Start interactive course'}</button></article><article class="it-course-card"><strong>2. Guided game · ~8 min</strong><p>Jump into a shortened game that began at 40 life. You control your deck while the opponent plays automatically and the guide asks you to make the decisions.</p><button class="btn" data-it-action="start-guided">Start guided game</button></article><article class="it-course-card"><strong>Rules reference</strong><p>Prefer reading, or need to look something up? Open the full Commander rules reference from the previous tutorial.</p><button class="btn ghost" data-it-action="rules-reference">Open rules reference</button></article></div></div>`;
+      }
+      function renderInteractiveTutorial(){
+        if(!interactiveTutorial.classList.contains('open'))return;
+        if(it.screen==='hub') return renderTutorialHub();
+        if(it.screen==='complete') return renderTutorialComplete();
+        itSubtitle.textContent=it.screen==='guided'?'Short guided practice game':'Interactive basics';
+        itBody.innerHTML=`<div class="it-board-layout"><div class="it-board">${it.busy&&it.aiMessage?`<div class="it-ai-banner">${it.aiMessage}</div>`:''}${renderItPlayer('opponent')}<div class="it-center-line"><span>Turn ${it.turn}</span><span class="it-phase-pill">${it.phase}</span><span>${it.screen==='guided'?'Guided game':'Training game'}</span></div>${renderItPlayer('player')}</div>${renderItGuide()}</div>`;
+      }
+      function renderTutorialComplete(){
+        itBody.innerHTML=`<div class="it-summary"><h3>Commander tutorial complete</h3><p>You learned these rules by taking the actions yourself:</p><ul><li>Evaluating opening hands, the free multiplayer Commander mulligan, and putting cards on the bottom after non-free mulligans</li><li>Land plays, tapping lands, mana, and casting costs</li><li>Summoning sickness and legal attackers</li><li>Blocking and combat damage</li><li>Instants and responding before combat damage</li><li>The command zone and commander tax</li><li>Targeted removal, flying, vigilance, and evaluating attacks</li><li>Reading the board and finding lethal damage</li></ul><div class="it-summary-actions"><button class="btn primary" data-it-action="open-solo">Open Solo Practice</button><button class="btn" data-it-action="restart-tutorial">Play again</button><button class="btn ghost" data-it-action="rules-reference">Rules reference</button></div></div>`;
+      }
+      function openInteractiveTutorial(){
+        it={screen:'hub'}; it.feedback=''; renderInteractiveTutorial();
+        interactiveTutorial.classList.add('open'); interactiveTutorial.setAttribute('aria-hidden','false'); renderInteractiveTutorial();
+      }
+      function closeInteractiveTutorial(){ closeItInspector(); interactiveTutorial.classList.remove('open'); interactiveTutorial.setAttribute('aria-hidden','true'); it={screen:'hub'}; }
+      function untapSide(side){ [...it[side].lands,...it[side].battlefield].forEach(c=>{c.tapped=false;c.attacking=false;c.blocking=false;c.sick=false;}); it.mana={G:0,W:0}; }
+      function tapFirstLand(preferred='Forest'){
+        let c=it.player.lands.find(x=>!x.tapped&&x.name===preferred)||it.player.lands.find(x=>!x.tapped); if(c){c.tapped=true; if(c.name==='Forest')it.mana.G=(it.mana.G||0)+1; else if(c.name==='Plains')it.mana.W=(it.mana.W||0)+1;} return c;
+      }
+      function spendMana(){ it.mana={G:0,W:0}; }
+      async function aiMoment(message,ms=650){ it.busy=true;it.aiMessage=message;renderInteractiveTutorial();await itDelay(ms);it.busy=false;it.aiMessage='';renderInteractiveTutorial(); }
+      async function opponentTurnOne(){
+        it.turn=1;it.phase='Opponent · Main 1';await aiMoment('Opponent draws a card…',450);
+        const land=itLand('o-mountain-1','Mountain');it.opponent.lands.push(land);it.flashCardId=land.id;await aiMoment('Opponent plays Mountain.',650);it.flashCardId='';
+        land.tapped=true;await aiMoment('Opponent taps Mountain for {R}.',500);
+        const gob=freshCard(TC.arsonist(),{sick:true});it.opponent.battlefield.push(gob);it.opponent.handCount=6;it.flashCardId=gob.id;await aiMoment('Opponent casts Goblin Arsonist.',700);it.flashCardId='';
+        it.turn=2;it.phase='Main 1';untapSide('player');it.player.hand.push(itLand('p-forest-2','Forest','third-land'));it.stage='B6';it.feedback='You drew a Forest for turn.';renderInteractiveTutorial();
+      }
+      async function opponentTurnTwo(){
+        it.phase='Opponent · Main 1';untapSide('opponent');await aiMoment('Opponent untaps and draws.',450);
+        const land=itLand('o-mountain-2','Mountain');it.opponent.lands.push(land);it.flashCardId=land.id;await aiMoment('Opponent plays a second Mountain.',500);it.flashCardId='';
+        it.opponent.lands.forEach(c=>c.tapped=true);const piker=freshCard(TC.piker(),{sick:true});it.opponent.battlefield.push(piker);it.flashCardId=piker.id;await aiMoment('Opponent taps two lands and casts Goblin Piker.',650);it.flashCardId='';
+        const ar=it.opponent.battlefield.find(c=>c.role==='arsonist');if(ar){ar.attacking=true;ar.tapped=true;}it.phase='Opponent · Combat';it.stage='B10';it.feedback='The 1/1 is attacking you.';renderInteractiveTutorial();
+      }
+      async function finishOpponentAfterBlock(){
+        const ar=it.opponent.battlefield.find(c=>c.role==='arsonist');const bear=it.player.battlefield.find(c=>c.role==='bear');if(bear){bear.blocking=true;}renderInteractiveTutorial();await aiMoment('Combat damage: your 2/2 deals 2 to the 1/1.',700);
+        if(ar){moveItCard('opponent','battlefield','graveyard',ar.id);}if(bear){bear.blocking=false;}it.turn=3;it.phase='Main 1';untapSide('player');it.stage='B11';it.feedback='Your 2/2 survived. Damage marked on creatures wears off during cleanup.';renderInteractiveTutorial();
+      }
+      async function resolveGrowthCombat(){
+        const bear=it.player.battlefield.find(c=>c.role==='bear');const piker=it.opponent.battlefield.find(c=>c.role==='piker');tapFirstLand('Forest');moveItCard('player','hand','graveyard','growth');if(bear){bear.power='5';bear.toughness='5';}await aiMoment('Giant Growth resolves: your creature is 5/5 until end of turn.',700);if(piker)moveItCard('opponent','battlefield','graveyard',piker.id);if(bear){bear.power='2';bear.toughness='2';bear.attacking=false;}spendMana();it.phase='Main 2';it.stage='B13';it.feedback='The blocker was destroyed. Your creature survives, and Giant Growth goes to the graveyard after resolving.';renderInteractiveTutorial();
+      }
+      function fastForwardBasics(){
+        while(it.player.lands.length<5){const n=it.player.lands.length+1;it.player.lands.push(itLand(`ff-land-${n}`,n%3===0?'Plains':'Forest'));}
+        while(it.opponent.lands.length<5){const n=it.opponent.lands.length+1;it.opponent.lands.push(itLand(`off-land-${n}`,n%3===0?'Swamp':'Mountain'));}
+        it.turn=5;it.phase='Main 1';untapSide('player');untapSide('opponent');it.player.life=39;it.opponent.life=38;it.stage='B15';it.feedback='A couple of routine turns passed. You now have five lands.';renderInteractiveTutorial();
+      }
+      async function opponentMurderCommander(){
+        it.phase='Opponent · Main 1';untapSide('opponent');await aiMoment('Opponent untaps and draws.',450);it.opponent.lands.slice(0,3).forEach(c=>c.tapped=true);await aiMoment('Opponent casts Murder targeting Jasmine Boreal.',700);
+        const cmdIndex=it.player.battlefield.findIndex(c=>c.role==='commander');if(cmdIndex>=0){const [cmd]=it.player.battlefield.splice(cmdIndex,1);it.player.commander=cmd;}
+        it.stage='B17';it.feedback='Murder resolved and destroyed your commander.';renderInteractiveTutorial();
+      }
+      function prepareTaxRecast(){
+        while(it.player.lands.length<7){const n=it.player.lands.length+1;it.player.lands.push(itLand(`tax-land-${n}`,n%3===0?'Plains':'Forest'));}
+        it.turn=6;it.phase='Main 1';untapSide('player');it.stage='B19';it.feedback='Your commander now shows Tax +2. Seven lands are available.';renderInteractiveTutorial();
+      }
+      async function guidedOpponentAttack(){
+        it.phase='Opponent · Main 1';untapSide('opponent');await aiMoment('Opponent draws, then moves to combat.',550);const hill=it.opponent.battlefield.find(c=>c.role==='hill');if(hill){hill.attacking=true;hill.tapped=true;}it.phase='Opponent · Combat';it.stage='G4';it.feedback='Hill Giant is attacking you for 3.';renderInteractiveTutorial();
+      }
+      async function guidedResolveBlockAndGrowth(){
+        const bear=it.player.battlefield.find(c=>c.role==='guided-bear');const hill=it.opponent.battlefield.find(c=>c.role==='hill');tapFirstLand('Forest');moveItCard('player','hand','graveyard','g-growth');if(bear){bear.power='5';bear.toughness='5';}await aiMoment('Giant Growth resolves. Your blocker is 5/5 before combat damage.',650);if(hill)moveItCard('opponent','battlefield','graveyard',hill.id);if(bear){bear.power='2';bear.toughness='2';bear.blocking=false;}spendMana();it.turn=6;it.phase='Main 1';untapSide('player');it.stage='G6';it.feedback='You traded one instant for their 3/3 and kept your creature.';renderInteractiveTutorial();
+      }
+      async function guidedOpponentPass(){
+        it.phase='Opponent · Turn';untapSide('opponent');await aiMoment('Opponent draws, but the pacified flyer cannot attack. They pass the turn.',700);it.turn=7;it.phase='Main 1';untapSide('player');it.player.hand.push(itLand('g-plains-2','Plains','guided-land-2'));it.stage='G9';it.feedback='You drew a Plains.';renderInteractiveTutorial();
+      }
+      async function guidedOpponentFinal(){
+        it.phase='Opponent · Main 1';untapSide('opponent');await aiMoment('Opponent draws and casts one last ground blocker.',550);it.opponent.lands.slice(0,2).forEach(c=>c.tapped=true);const b=freshCard(TC.oppBear(),{sick:true});it.opponent.battlefield.push(b);it.flashCardId=b.id;await aiMoment('Opponent casts Bear Cub, a 2/2 ground creature.',650);it.flashCardId='';it.turn=8;it.phase='Main 1';untapSide('player');it.stage='G13';it.feedback='Serra Angel has been under your control since your previous turn, so it can attack now.';renderInteractiveTutorial();
+      }
+      function playItLand(card){
+        const found=findItCard(card.id);if(!found||found.zone!=='hand')return;moveItCard('player','hand','lands',card.id,{tapped:false});it.flashCardId=card.id;setTimeout(()=>{it.flashCardId='';renderInteractiveTutorial();},500);
+      }
+      async function handleItCard(cardId,side,zone){
+        const found=findItCard(cardId);if(!found||!cardIsValid(found.card,side,zone)){ if(!it.busy)tutorialToast('That is not the action this lesson is waiting for yet.'); return; }
+        const c=found.card;it.feedback='';
+        if(it.stage==='B1'){playItLand(c);it.stage='B2';return renderInteractiveTutorial();}
+        if(it.stage==='B2'){c.tapped=true;it.mana.G=1;it.stage='B3';return renderInteractiveTutorial();}
+        if(it.stage==='B3'){moveItCard('player','hand','battlefield',c.id,{sick:true});spendMana();it.stage='B4';it.flashCardId=c.id;setTimeout(()=>{it.flashCardId='';renderInteractiveTutorial();},500);return renderInteractiveTutorial();}
+        if(it.stage==='B4'){it.stage='B5';it.feedback='That attack is illegal because the creature has summoning sickness. It will be able to attack after your next turn begins.';return renderInteractiveTutorial();}
+        if(it.stage==='B6'){playItLand(c);it.stage='B7';return renderInteractiveTutorial();}
+        if(it.stage==='B7'){c.tapped=true;if(c.name==='Forest')it.mana.G=(it.mana.G||0)+1;else it.mana.W=(it.mana.W||0)+1;if(Object.values(it.mana).reduce((a,b)=>a+b,0)>=2)it.stage='B8';return renderInteractiveTutorial();}
+        if(it.stage==='B8'){moveItCard('player','hand','battlefield',c.id,{sick:true});spendMana();it.stage='B9';it.flashCardId=c.id;setTimeout(()=>{it.flashCardId='';renderInteractiveTutorial();},500);return renderInteractiveTutorial();}
+        if(it.stage==='B10'){await finishOpponentAfterBlock();return;}
+        if(it.stage==='B11'){c.attacking=true;c.tapped=true;renderInteractiveTutorial();await aiMoment('Opponent blocks your 2/2 with Goblin Piker.',650);const piker=it.opponent.battlefield.find(x=>x.role==='piker');if(piker)piker.blocking=true;it.stage='B12';it.feedback='Blockers are declared. You receive priority before combat damage.';return renderInteractiveTutorial();}
+        if(it.stage==='B12'){await resolveGrowthCombat();return;}
+        if(it.stage==='B13'){playItLand(c);it.stage='B14';return renderInteractiveTutorial();}
+        if(it.stage==='B15'){it.player.commander=null;it.player.battlefield.push({...c,sick:true});it.player.commanderCasts=1;it.player.lands.forEach((l,i)=>{if(i<5)l.tapped=true;});it.stage='B16';it.flashCardId=c.id;setTimeout(()=>{it.flashCardId='';renderInteractiveTutorial();},500);return renderInteractiveTutorial();}
+        if(it.stage==='B19'){it.player.commander=null;it.player.battlefield.push({...c,sick:true});it.player.commanderCasts=2;it.player.lands.forEach(l=>l.tapped=true);it.stage='B20';it.feedback='You paid five mana plus the {2} commander tax.';return renderInteractiveTutorial();}
+        if(it.stage==='G0'){playItLand(c);it.stage='G1';return renderInteractiveTutorial();}
+        if(it.stage==='G1'){it.pendingAura=c.id;it.stage='G1T';it.feedback='The Aura is on the stack. Choose its target.';return renderInteractiveTutorial();}
+        if(it.stage==='G1T'){const aura=it.player.hand.find(x=>x.id===it.pendingAura);if(aura){moveItCard('player','hand','battlefield',aura.id,{attachedTo:c.id});}c.pacified=true;it.pendingAura='';it.player.lands.slice(0,2).forEach(l=>l.tapped=true);it.stage='G2';it.feedback=`${c.name} can no longer attack or block.`;return renderInteractiveTutorial();}
+        if(it.stage==='G4'){c.blocking=true;it.stage='G5';it.feedback='Block declared. Combat damage has not happened yet, so you can still cast an instant.';return renderInteractiveTutorial();}
+        if(it.stage==='G5'){await guidedResolveBlockAndGrowth();return;}
+        if(it.stage==='G6'){it.player.commander=null;it.player.battlefield.push({...c,sick:true});it.player.commanderCasts=1;it.player.lands.slice(0,5).forEach(l=>l.tapped=true);it.stage='G7';return renderInteractiveTutorial();}
+        if(it.stage==='G7'){c.attacking=true;c.tapped=true;it.opponent.life-=2;await aiMoment('No legal blocker. Your 2/2 deals 2 damage.',550);c.attacking=false;it.stage='G8';return renderInteractiveTutorial();}
+        if(it.stage==='G9'){playItLand(c);it.stage='G10';return renderInteractiveTutorial();}
+        if(it.stage==='G10'){moveItCard('player','hand','battlefield',c.id,{sick:true});let need=5;for(const l of it.player.lands){if(!l.tapped&&need>0){l.tapped=true;need--;}}it.stage='G11';it.feedback='Serra Angel has flying and vigilance, but it still has summoning sickness this turn.';return renderInteractiveTutorial();}
+        if(it.stage==='G11'){c.attacking=!c.attacking;c.tapped=c.attacking;return renderInteractiveTutorial();}
+        if(it.stage==='G14'){c.attacking=true;/* vigilance: do not tap */await aiMoment('The opponent’s ground blocker cannot block a creature with flying.',550);it.opponent.life=0;it.stage='G15';localStorage.setItem('mtg-codex-commander-lab-interactive-tutorial-complete','1');return renderInteractiveTutorial();}
+      }
+      async function handleItAction(action){
+        if(action==='close')return closeInteractiveTutorial();
+        if(action==='start-basics'){buildBasicsState();return renderInteractiveTutorial();}
+        if(action==='start-guided'){buildGuidedState();return renderInteractiveTutorial();}
+        if(action==='rules-reference'){closeItInspector();interactiveTutorial.classList.remove('open');interactiveTutorial.setAttribute('aria-hidden','true');return openCommanderTutorial(true);}
+        if(action==='keep-bad'&&it.stage==='M0'){it.feedback=`You are allowed to keep it, but this is the kind of hand that often starts a game from behind. ${it.mulliganLesson?.reason||''} Try Mulligan so you can practice the free Commander mulligan.`;return renderInteractiveTutorial();}
+        if(action==='take-mulligan'&&it.stage==='M0'){it.player.hand=shuffled(it.practiceSecondHand||[]);it.mulligans=1;it.stage='M1';it.feedback='Free mulligan used: you shuffled the original hand back and drew a fresh seven. You still have seven cards.';return renderInteractiveTutorial();}
+        if(action==='keep-free-hand'&&it.stage==='M1'){it.feedback='This hand is absolutely keepable. For the tutorial, take one more mulligan so you can practice the rule that makes you put a card on the bottom.';return renderInteractiveTutorial();}
+        if(action==='take-second-mulligan'&&it.stage==='M1'){it.player.hand=shuffled(it.finalOpeningHand||[]);it.mulligans=2;it.nonFreeMulligans=1;it.stage='M2';it.feedback='You drew seven again. This mulligan is not free, so when you keep you must put one card on the bottom of your library.';return renderInteractiveTutorial();}
+        if(action==='keep-after-bottom'&&it.stage==='M3'){it.stage='B0';it.phase='Main 1';it.feedback='Opening hand kept. Click cards to inspect them; drag cards to play or move them.';return renderInteractiveTutorial();}
+        if(action==='begin-basics'){it.stage='B1';return renderInteractiveTutorial();}
+        if(action==='end-turn'&&it.stage==='B5'){await opponentTurnOne();return;}
+        if(action==='end-turn'&&it.stage==='B9'){await opponentTurnTwo();return;}
+        if(action==='fast-forward'&&it.stage==='B14')return fastForwardBasics();
+        if(action==='end-turn'&&it.stage==='B16'){await opponentMurderCommander();return;}
+        if(action==='commander-graveyard'&&it.stage==='B17'){it.feedback='That is legal, but for this lesson choose Command Zone so you can see how commander tax works.';return renderInteractiveTutorial();}
+        if(action==='commander-command'&&it.stage==='B17'){it.stage='B18';it.feedback='Jasmine is back in the command zone. The next cast has +{2} tax.';return renderInteractiveTutorial();}
+        if(action==='tax-next'&&it.stage==='B18')return prepareTaxRecast();
+        if(action==='start-guided'&&it.stage==='B20'){buildGuidedState();return renderInteractiveTutorial();}
+        if(action==='bad-attack'&&it.stage==='G2'){it.feedback='The opponent would block your 2/2 with their 3/3 and you would lose your creature without dealing damage. Try the safer choice.';return renderInteractiveTutorial();}
+        if(action==='hold-back'&&it.stage==='G2'){it.stage='G3';it.feedback='Good. You kept a blocker and did not throw away a creature.';return renderInteractiveTutorial();}
+        if(action==='guided-end-1'&&it.stage==='G3'){await guidedOpponentAttack();return;}
+        if(action==='guided-end-2'&&it.stage==='G8'){await guidedOpponentPass();return;}
+        if(action==='send-guided-attack'&&it.stage==='G11'){
+          const attackers=it.player.battlefield.filter(c=>c.attacking);const roles=new Set(attackers.map(c=>c.role));if(!(roles.has('commander')&&roles.has('guided-bear'))){it.feedback='Select both Jasmine Boreal and your 2/2 before sending the attack.';return renderInteractiveTutorial();}
+          it.opponent.life=Math.max(0,it.opponent.life-6);await aiMoment('Both attackers get through for 6 total damage.',600);attackers.forEach(c=>c.attacking=false);it.stage='G12';return renderInteractiveTutorial();
+        }
+        if(action==='guided-end-3'&&it.stage==='G12'){await guidedOpponentFinal();return;}
+        if(action==='go-final-combat'&&it.stage==='G13'){it.phase='Combat';it.stage='G14';return renderInteractiveTutorial();}
+        if(action==='open-solo'){closeInteractiveTutorial();hideTitle();return launch('solo');}
+        if(action==='restart-tutorial'){buildBasicsState();return renderInteractiveTutorial();}
+      }
+      function clearItDrag(){
+        if(itDrag?.ghost)itDrag.ghost.remove();
+        interactiveTutorial.querySelectorAll('.it-drop-zone.drag-target').forEach(el=>el.classList.remove('drag-target'));
+        document.body.classList.remove('it-dragging');
+        itDrag=null;
+      }
+      interactiveTutorial.addEventListener('pointerdown',(e)=>{
+        const card=e.target.closest?.('[data-it-card]'); if(!card||e.button>0||it.busy)return;
+        const found=findItCard(card.dataset.itCard); if(!found)return;
+        const expected=itExpectedDrop(found.card,found.side,found.zone); if(!expected)return;
+        itDrag={pointerId:e.pointerId,cardId:found.card.id,side:found.side,zone:found.zone,expected,startX:e.clientX,startY:e.clientY,dragging:false,sourceEl:card,ghost:null};
+      });
+      interactiveTutorial.addEventListener('pointermove',(e)=>{
+        if(!itDrag||itDrag.pointerId!==e.pointerId)return;
+        const dx=e.clientX-itDrag.startX,dy=e.clientY-itDrag.startY;
+        if(!itDrag.dragging&&Math.hypot(dx,dy)>9){
+          itDrag.dragging=true; itSuppressClickUntil=Date.now()+450; document.body.classList.add('it-dragging');
+          const ghost=itDrag.sourceEl.cloneNode(true); ghost.classList.add('it-drag-ghost'); ghost.removeAttribute('data-it-card'); document.body.appendChild(ghost); itDrag.ghost=ghost;
+          try{itDrag.sourceEl.setPointerCapture(e.pointerId);}catch{}
+          interactiveTutorial.querySelectorAll(`[data-it-drop-zone="${itDrag.expected}"]`).forEach(el=>el.classList.add('drag-target'));
+        }
+        if(itDrag.dragging&&itDrag.ghost){itDrag.ghost.style.left=`${e.clientX}px`;itDrag.ghost.style.top=`${e.clientY}px`;e.preventDefault();}
+      });
+      interactiveTutorial.addEventListener('pointerup',async(e)=>{
+        if(!itDrag||itDrag.pointerId!==e.pointerId)return;
+        const drag={...itDrag};
+        if(!drag.dragging){itDrag=null;return;}
+        const underneath=document.elementFromPoint(e.clientX,e.clientY);
+        const drop=underneath?.closest?.('[data-it-drop-zone]')?.dataset?.itDropZone||'';
+        clearItDrag();
+        await handleItDrop(drag.cardId,drag.side,drag.zone,drop);
+      });
+      interactiveTutorial.addEventListener('pointercancel',clearItDrag);
+      interactiveTutorial.addEventListener('click',async(e)=>{
+        if(Date.now()<itSuppressClickUntil){e.preventDefault();return;}
+        const card=e.target.closest?.('[data-it-card]');if(card){openItInspector(card.dataset.itCard);return;}
+        const button=e.target.closest?.('[data-it-action]');if(button){await handleItAction(button.dataset.itAction);}
+      });
+      itCardInspector?.addEventListener('click',async(e)=>{
+        if(e.target===itCardInspector||e.target.closest?.('[data-it-inspector="close"]')){closeItInspector();return;}
+        const lesson=e.target.closest?.('[data-it-inspector="lesson"]');
+        if(lesson){const found=findItCard(lesson.dataset.cardId);closeItInspector();if(found)await handleItCard(found.card.id,found.side,found.zone);}
+      });
+
+      const cardZoom=document.getElementById('forge-card-zoom');
+      const cardZoomImage=document.getElementById('forge-card-zoom-image');
+      const cardZoomClose=document.getElementById('forge-card-zoom-close');
+      function openCardZoom(src,name='Magic card'){
+        if(!src||!cardZoom||!cardZoomImage)return;
+        let zoomSrc=String(src).replace('version=small','version=large').replace('version=normal','version=large');
+        cardZoomImage.src=zoomSrc;cardZoomImage.alt=name;cardZoom.classList.add('open');cardZoom.setAttribute('aria-hidden','false');
+      }
+      function closeCardZoom(){cardZoom?.classList.remove('open');cardZoom?.setAttribute('aria-hidden','true');if(cardZoomImage)cardZoomImage.removeAttribute('src');}
+      document.addEventListener('click',(e)=>{
+        const explicit=e.target.closest?.('[data-card-zoom-src]');
+        if(explicit){openCardZoom(explicit.dataset.cardZoomSrc,explicit.dataset.cardZoomName||'Magic card');return;}
+        const image=e.target.closest?.('.inspector-card-image');
+        if(image)openCardZoom(image.currentSrc||image.src,image.alt||'Magic card');
+      });
+      cardZoom?.addEventListener('click',(e)=>{if(e.target===cardZoom||e.target===cardZoomClose)closeCardZoom();});
+      document.addEventListener('keydown',(e)=>{
+        if(e.key!=='Escape')return;
+        if(cardZoom?.classList.contains('open')){closeCardZoom();e.stopImmediatePropagation();return;}
+        if(itCardInspector?.classList.contains('open')){closeItInspector();e.stopImmediatePropagation();return;}
+        if(interactiveTutorial.classList.contains('open'))closeInteractiveTutorial();
+      },true);
+      title.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-title-action]');
+        if (!btn) return;
+        const action = btn.dataset.titleAction;
+        if (action === 'howto') return openHelp();
+        if (action === 'tutorial') return openInteractiveTutorial();
+        if (action === 'close-help') return closeHelp();
+        launch(action);
+      });
+    })();
+  </script>
+  <script defer src="./mtg-codex-commander-lab-1.0.0.js" onerror="window.__forgeBootError('HTTP error while loading mtg-codex-commander-lab-1.0.0.js')"></script>
+</body>
+</html>
