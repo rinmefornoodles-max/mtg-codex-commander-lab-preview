@@ -8,7 +8,7 @@
   <title>MTG Codex — Commander Playtest</title>
   <link rel="icon" href="./codex-mark.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./mtg-codex-commander-test-1.5.0.css" />
+  <link rel="stylesheet" href="./mtg-codex-commander-test-1.5.1.css" />
 </head>
 <body>
   <div id="title-screen" class="forge-title-screen codex-title-screen codex-test-screen" aria-label="MTG Codex Test Your Deck preview">
@@ -125,7 +125,7 @@
   <div id="toast-root" aria-live="assertive"></div>
   <script>
     (() => {
-      const APP_VERSION='1.5.0';
+      const APP_VERSION='1.5.1';
       const STORAGE_KEY='mtg-codex-commander-test-state-v1';
       const app=document.getElementById('app');
       const title=document.getElementById('title-screen');
@@ -134,7 +134,7 @@
       const soloActionLabel=document.getElementById('solo-action-label');
       const soloActionSubtitle=document.getElementById('solo-action-subtitle');
       window.__forgeStarted=false;
-      const show=(message)=>{app.innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#08090a;color:#f1f2f4;font-family:system-ui,sans-serif"><div style="max-width:760px;background:#111215;border:1px solid #a85151;border-radius:16px;padding:22px"><h1 style="margin-top:0">MTG Codex Commander Playtest could not start</h1><p>The single app bundle did not load. Make sure <strong>mtg-codex-commander-test-1.5.0.js</strong> was uploaded beside index.html.</p><pre style="white-space:pre-wrap;overflow:auto;background:#0d0e10;padding:12px;border-radius:10px;color:#ffb4b4">${String(message||'Unknown startup error')}</pre><button onclick="location.reload()" style="padding:10px 16px;border-radius:10px;border:0;cursor:pointer">Reload</button></div></div>`};
+      const show=(message)=>{app.innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#08090a;color:#f1f2f4;font-family:system-ui,sans-serif"><div style="max-width:760px;background:#111215;border:1px solid #a85151;border-radius:16px;padding:22px"><h1 style="margin-top:0">MTG Codex Commander Playtest could not start</h1><p>The single app bundle did not load. Make sure <strong>mtg-codex-commander-test-1.5.1.js</strong> was uploaded beside index.html.</p><pre style="white-space:pre-wrap;overflow:auto;background:#0d0e10;padding:12px;border-radius:10px;color:#ffb4b4">${String(message||'Unknown startup error')}</pre><button onclick="location.reload()" style="padding:10px 16px;border-radius:10px;border:0;cursor:pointer">Reload</button></div></div>`};
       window.__forgeBootError=show;
       window.addEventListener('error',(e)=>show(e.error?.stack||e.message));
       window.addEventListener('unhandledrejection',(e)=>show(e.reason?.stack||e.reason));
@@ -786,6 +786,6 @@
       });
     })();
   </script>
-  <script defer src="./mtg-codex-commander-test-1.5.0.js" onerror="window.__forgeBootError('HTTP error while loading mtg-codex-commander-test-1.5.0.js')"></script>
+  <script defer src="./mtg-codex-commander-test-1.5.1.js" onerror="window.__forgeBootError('HTTP error while loading mtg-codex-commander-test-1.5.1.js')"></script>
 </body>
 </html>
