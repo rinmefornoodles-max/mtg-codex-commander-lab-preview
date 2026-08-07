@@ -1,30 +1,10 @@
-# MTG Codex Commander Playtest Preview 1.2
+# Preview 1.3 changes
 
-This version changes the concept from a separate Codex "Game" mini-app into an upgraded **Deck Dr. → Test** experience.
-
-## Visual direction
-
-- Matches the supplied MTG Codex web screenshots: near-black background, charcoal panels, thin gray borders, gold primary accents, purple tutorial/coach accents, and blue secondary accents.
-- Removes the old Commander Forge green-black/felt visual treatment from the landing page and tabletop.
-- Keeps green only for small Codex-style success/status states where it is useful rather than using it as the product theme.
-- Uses more of the desktop browser width, larger table regions, and a wider card inspector so the web version does not feel like a mobile screen stretched across a monitor.
-- Keeps responsive phone/tablet behavior.
-
-## Codex integration concept
-
-- The standalone preview shows the **Deck Dr.** header and tabs with **Test** active.
-- The bottom navigation shows **Decks** active, matching where Codex currently places its quick playtest.
-- In the real MTG Codex app/site, their existing navigation should remain. The developer would integrate only the upgraded Test content/table, not a duplicate navigation system.
-
-## Product scope
-
-- Solo Commander playtest
-- Local test opponent
-- Interactive Commander tutorial
-- Rules reference
-- Strategy coach
-- Card inspection and large zoom
-- Deck import and official-precon lookup
-- Tokens, counters, equipment, commander tax/damage, poison, graveyard/exile/library tools
-
-The visible Online Multiplayer and Commander Forge feedback systems remain removed from this preview.
+- Keeps the MTG Codex **Deck Dr. → Test** shell but restores **Test Your Deck** as the page title.
+- Removes the landing-page **Settings** shortcut. Table tools/settings remain available only while actually using the tabletop, where closing them reveals the exact screen underneath.
+- Removes the **Built for web** marketing card.
+- Keeps **Simulate & Rate (PRO)** visually separate as an existing Codex-owned feature; the standalone preview does not recreate or replace it.
+- Keeps Commander Playtest and the Interactive Commander Tutorial as the preview's additions.
+- Fixes official-precon deployment architecture: a new GitHub Action builds same-origin Commander precon files into `data/precons`, avoiding MTGJSON browser/CORS failures.
+- Rewords precon loading/errors so the UI no longer tells normal visitors to debug MTGJSON directly.
+- Keeps the neutral Codex black/charcoal tabletop with gold, purple, and blue hierarchy instead of the old Commander Forge green-black visual identity.

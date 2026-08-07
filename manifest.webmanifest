@@ -1,6 +1,6 @@
 {
-  "name": "MTG Codex — Commander Playtest",
-  "short_name": "Commander Playtest",
+  "name": "MTG Codex — Test Your Deck",
+  "short_name": "Test Your Deck",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#08090a",

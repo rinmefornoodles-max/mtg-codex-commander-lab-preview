@@ -8,10 +8,10 @@
   <title>MTG Codex — Commander Playtest</title>
   <link rel="icon" href="./codex-mark.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="stylesheet" href="./mtg-codex-commander-test-1.2.0.css" />
+  <link rel="stylesheet" href="./mtg-codex-commander-test-1.3.0.css" />
 </head>
 <body>
-  <div id="title-screen" class="forge-title-screen codex-title-screen codex-test-screen" aria-label="MTG Codex Deck Dr Test preview">
+  <div id="title-screen" class="forge-title-screen codex-title-screen codex-test-screen" aria-label="MTG Codex Test Your Deck preview">
     <header class="codex-deckdr-header">
       <button class="codex-back" type="button" aria-label="Back preview">← Back</button>
       <div class="codex-deckdr-title"><span class="codex-stethoscope">♧</span><strong>Deck Dr.</strong></div>
@@ -24,15 +24,19 @@
     <main class="codex-test-main">
       <section class="codex-test-intro">
         <div class="codex-game-glyph">🎮</div>
-        <div class="forge-title-eyebrow">DECK DR. · TEST</div>
-        <h1>Commander <span>Playtest</span></h1>
-        <p>Go beyond a quick goldfish. Practice a real Commander board, learn the rules by playing, and get strategy help without leaving the Codex deck workflow.</p>
+        <h1>Test <span>Your Deck</span></h1>
+        <p>Play your Commander deck on a full tabletop, practice real game decisions, or use Codex's existing simulation tools. The deeper playtest stays inside the same Decks → Test workflow.</p>
       </section>
 
       <section class="codex-test-actions" aria-label="Commander playtest actions">
         <button class="codex-test-action primary" data-title-action="solo">
           <span class="codex-action-icon">▶</span>
           <span><strong>Start Commander Playtest</strong><small>Load your deck and a local test opponent, then play on the full table.</small></span>
+          <b>→</b>
+        </button>
+        <button class="codex-test-action codex-pro-preview" type="button" data-codex-preview-only="simulate">
+          <span class="codex-action-icon">▥</span>
+          <span><strong>Simulate &amp; Rate <em>PRO</em></strong><small>Existing MTG Codex simulation feature — kept separate from the interactive tabletop.</small></span>
           <b>→</b>
         </button>
         <button class="codex-test-action tutorial" data-title-action="tutorial">
@@ -51,19 +55,13 @@
           <span class="codex-mini-icon">⌁</span>
           <div><strong>Strategy coach</strong><p>Practical suggestions based on the current board and information a real player could reasonably know.</p></div>
         </article>
-        <article class="codex-test-card blue">
-          <span class="codex-mini-icon">◎</span>
-          <div><strong>Built for web</strong><p>A wider desktop table and inspector instead of simply stretching the mobile layout across the browser.</p></div>
-        </article>
       </section>
 
       <section class="codex-test-utility-row">
         <button class="codex-utility-btn" id="continue-game-btn" data-title-action="continue">↻ Continue saved test</button>
         <button class="codex-utility-btn" data-title-action="howto">? How it works</button>
-        <button class="codex-utility-btn" data-title-action="settings">⚙ Settings</button>
       </section>
 
-      <div class="codex-integration-note"><strong>Preview behavior:</strong> the Codex navigation is shown to demonstrate placement. In the real MTG Codex site, their existing Deck Dr. routes and bottom navigation would stay in control; only this upgraded Test content/table would be integrated.</div>
     </main>
 
     <nav class="codex-preview-nav" aria-label="MTG Codex preview navigation">
@@ -128,14 +126,14 @@
   <div id="toast-root" aria-live="assertive"></div>
   <script>
     (() => {
-      const APP_VERSION='1.2.0';
+      const APP_VERSION='1.3.0';
       const STORAGE_KEY='mtg-codex-commander-test-state-v1';
       const app=document.getElementById('app');
       const title=document.getElementById('title-screen');
       const help=document.getElementById('title-help');
       const continueBtn=document.getElementById('continue-game-btn');
       window.__forgeStarted=false;
-      const show=(message)=>{app.innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#071015;color:#eef3ee;font-family:system-ui,sans-serif"><div style="max-width:760px;background:#101c22;border:1px solid #a85151;border-radius:16px;padding:22px"><h1 style="margin-top:0">MTG Codex Commander Playtest could not start</h1><p>The single app bundle did not load. Make sure <strong>mtg-codex-commander-test-1.2.0.js</strong> was uploaded beside index.html.</p><pre style="white-space:pre-wrap;overflow:auto;background:#071015;padding:12px;border-radius:10px;color:#ffb4b4">${String(message||'Unknown startup error')}</pre><button onclick="location.reload()" style="padding:10px 16px;border-radius:10px;border:0;cursor:pointer">Reload</button></div></div>`};
+      const show=(message)=>{app.innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#071015;color:#eef3ee;font-family:system-ui,sans-serif"><div style="max-width:760px;background:#101c22;border:1px solid #a85151;border-radius:16px;padding:22px"><h1 style="margin-top:0">MTG Codex Commander Playtest could not start</h1><p>The single app bundle did not load. Make sure <strong>mtg-codex-commander-test-1.3.0.js</strong> was uploaded beside index.html.</p><pre style="white-space:pre-wrap;overflow:auto;background:#071015;padding:12px;border-radius:10px;color:#ffb4b4">${String(message||'Unknown startup error')}</pre><button onclick="location.reload()" style="padding:10px 16px;border-radius:10px;border:0;cursor:pointer">Reload</button></div></div>`};
       window.__forgeBootError=show;
       window.addEventListener('error',(e)=>show(e.error?.stack||e.message));
       window.addEventListener('unhandledrejection',(e)=>show(e.reason?.stack||e.reason));
@@ -196,7 +194,6 @@
           waitFor(() => window.CommanderForgeMode?.select, (select) => select?.(mode), 6000, launchId);
           return;
         }
-        if (mode === 'settings') clickWhenReady('[data-action="open-settings"]', 6000);
       }
 
 
@@ -765,6 +762,16 @@
         if(interactiveTutorial.classList.contains('open'))closeInteractiveTutorial();
       },true);
       title.addEventListener('click', (e) => {
+        const previewOnly = e.target.closest('[data-codex-preview-only]');
+        if (previewOnly) {
+          const prior = previewOnly.querySelector('small')?.textContent || '';
+          const small = previewOnly.querySelector('small');
+          if (small) {
+            small.textContent = 'This is an existing MTG Codex PRO feature. The standalone preview leaves it separate and does not recreate it.';
+            setTimeout(() => { if (small) small.textContent = prior; }, 3200);
+          }
+          return;
+        }
         const btn = e.target.closest('[data-title-action]');
         if (!btn) return;
         const action = btn.dataset.titleAction;
@@ -775,6 +782,6 @@
       });
     })();
   </script>
-  <script defer src="./mtg-codex-commander-test-1.2.0.js" onerror="window.__forgeBootError('HTTP error while loading mtg-codex-commander-test-1.2.0.js')"></script>
+  <script defer src="./mtg-codex-commander-test-1.3.0.js" onerror="window.__forgeBootError('HTTP error while loading mtg-codex-commander-test-1.3.0.js')"></script>
 </body>
 </html>

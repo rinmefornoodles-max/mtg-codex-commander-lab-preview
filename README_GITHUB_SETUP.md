@@ -1,33 +1,41 @@
-# MTG Codex — Commander Playtest Preview 1.2
+# MTG Codex Commander Lab Preview 1.3
 
-This is a **separate GitHub Pages visual prototype**. It does not replace or modify the Commander Forge repository.
+Target repo:
+`https://github.com/rinmefornoodles-max/mtg-codex-commander-lab-preview`
 
-The concept is intentionally shown as an upgraded **MTG Codex → Deck Dr. → Test** feature because that is where the current Codex web playtest lives.
+## Update the repo
 
-## Recommended repository name
+1. Unzip the Preview 1.3 package.
+2. In the GitHub repo, use **Add file → Upload files**.
+3. Upload/replace everything from the package, including the hidden `.github` folder and the `scripts` folder.
+4. Commit the changes to `main`.
 
-`mtg-codex-commander-test-preview`
+## Official precon catalog
 
-## Upload these files to the repository root
+Preview 1.3 includes a GitHub Action named **Build official precon catalog**.
 
-- `index.html`
-- `mtg-codex-commander-test-1.2.0.js`
-- `mtg-codex-commander-test-1.2.0.css`
-- `codex-mark.svg`
-- `card-back.svg`
-- `demo-card.svg`
-- `manifest.webmanifest`
-- `sw.js`
+The action is configured to run automatically when its workflow/builder is first uploaded. It downloads MTGJSON's Commander deck data on GitHub's servers, converts it into small same-origin files under `data/precons`, and commits those generated files back into the repo.
 
-The package also contains this guide and `PREVIEW_CHANGES.md`; uploading those is optional.
+After uploading Preview 1.3:
 
-## Important
+1. Open the repo's **Actions** tab.
+2. Open **Build official precon catalog**.
+3. If a run is already active, wait for the green checkmark.
+4. If no run started, click **Run workflow → Run workflow** once.
+5. After it finishes, wait for GitHub Pages to redeploy and refresh the site.
 
-- Do **not** upload `feedback-config.js`. This preview intentionally has no Commander Forge feedback form.
-- The visible Online Multiplayer option is removed and PeerJS is not loaded.
-- The preview uses its own browser storage/cache names, separate from Commander Forge.
-- The Codex navigation in this standalone repo is a visual integration mockup. Home/Scan/Search/etc. do not try to recreate the real Codex pages.
+This avoids the browser CORS problem that caused the old “deployed precon catalog is missing” error.
 
-## Official precon search
+### If GitHub refuses the Action's commit
 
-The app can use its online MTGJSON fallback. For the most reliable same-origin official-precon search, you can later copy the existing `data/precons/` folder from the Commander Forge repo into this preview repo.
+Go to **Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, then save and run **Build official precon catalog** again.
+
+## GitHub Pages
+
+Keep Pages configured as:
+- Source: **Deploy from a branch**
+- Branch: **main**
+- Folder: **/(root)**
+
+Expected URL:
+`https://rinmefornoodles-max.github.io/mtg-codex-commander-lab-preview/`
