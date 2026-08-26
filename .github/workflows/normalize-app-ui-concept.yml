@@ -1,0 +1,51 @@
+name: Validate MTG Codex app UI concept
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app-ui-concept.html"
+      - "app-ui-concept.css"
+      - ".github/workflows/normalize-app-ui-concept.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalize MTG symbols and default nav state
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('app-ui-concept.html')
+          text = p.read_text(encoding='utf-8')
+          # Use real Mana-font card-type symbols rather than placeholder classes.
+          text = text.replace('class="ms ms-card"', 'class="ms ms-creature"')
+          # The concept opens on Test, so the bottom Game item should match it.
+          text = text.replace('class="navbtn active" data-target="decks" aria-label="Decks"', 'class="navbtn" data-target="decks" aria-label="Decks"')
+          text = text.replace('class="navbtn" data-target="test" aria-label="Game"', 'class="navbtn active" data-target="test" aria-label="Game"')
+          p.write_text(text, encoding='utf-8')
+          PY
+      - name: Validate required assets and real MTG symbols
+        run: |
+          test -s app-ui-concept.html
+          test -s app-ui-concept.css
+          grep -F 'mana-font@1.18.0' app-ui-concept.css
+          grep -F 'ms ms-commander' app-ui-concept.html
+          grep -F 'ms ms-u ms-cost' app-ui-concept.html
+          grep -F 'screen-test" class="screen active"' app-ui-concept.html
+      - name: Commit normalization if needed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app-ui-concept.html
+          if git diff --cached --quiet; then
+            echo "UI concept already normalized."
+          else
+            git commit -m "Normalize MTG Codex app UI concept"
+            git push
+          fi
