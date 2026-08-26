@@ -1,0 +1,60 @@
+name: Apply MTG Codex Arcane theme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "codex-arcane-theme.css"
+      - ".github/workflows/apply-arcane-theme.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply-theme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out preview
+        uses: actions/checkout@v4
+
+      - name: Inject theme stylesheet safely
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          path = Path('index.html')
+          text = path.read_text(encoding='utf-8')
+          theme_link = '  <link rel="stylesheet" href="./codex-arcane-theme.css?v=1" />'
+          base_link = '  <link rel="stylesheet" href="./mtg-codex-commander-test-1.5.1.css" />'
+
+          if theme_link not in text:
+              if base_link not in text:
+                  raise SystemExit('Could not find the Commander Lab base stylesheet link; refusing to rewrite index.html.')
+              text = text.replace(base_link, base_link + '\n' + theme_link, 1)
+
+          text = text.replace(
+              '<meta name="theme-color" content="#090a0b" />',
+              '<meta name="theme-color" content="#111315" />',
+              1,
+          )
+          path.write_text(text, encoding='utf-8')
+          PY
+
+      - name: Verify theme link
+        run: |
+          grep -F 'codex-arcane-theme.css?v=1' index.html
+          test -s codex-arcane-theme.css
+
+      - name: Commit theme link if needed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "Arcane theme is already linked."
+          else
+            git commit -m "Apply Arcane MTG Codex UI theme"
+            git push
+          fi
