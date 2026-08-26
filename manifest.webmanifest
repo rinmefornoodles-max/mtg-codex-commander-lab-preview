@@ -3,7 +3,7 @@
   "short_name": "Test Your Deck",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#08090a",
-  "theme_color": "#090a0b",
+  "background_color": "#111315",
+  "theme_color": "#111315",
   "icons": []
 }
