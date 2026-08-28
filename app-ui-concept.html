@@ -3,145 +3,207 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0f11" />
-  <title>MTG Codex — App UI Concept</title>
+  <meta name="theme-color" content="#0b0d0f" />
+  <title>MTG Codex — Arcane Archive Concept</title>
   <link rel="icon" href="./codex-mark.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./app-ui-concept.css?v=1" />
+  <link rel="stylesheet" href="./app-ui-concept.css?v=2" />
 </head>
 <body>
 <div class="concept-page">
-  <main class="app-frame" aria-label="MTG Codex UI concept preview">
+  <main class="app-frame" aria-label="MTG Codex arcane archive UI concept">
     <header class="brandbar">
       <div class="brandlock">
         <img src="./codex-mark.svg" alt="MTG Codex" />
-        <div class="wordmark"><span class="mtg">MTG</span><span class="codex">CODEX</span></div>
+        <div class="wordmark"><span>MTG</span><b>CODEX</b><small>ARCANE ARCHIVE</small></div>
       </div>
       <div class="brandtools">
         <button class="roundtool" aria-label="Help">?</button>
-        <button class="roundtool arcane" aria-label="Magic profile"><i class="ms ms-planeswalker"></i></button>
+        <button class="roundtool arcane" aria-label="Codex Intelligence"><i class="ms ms-planeswalker"></i></button>
         <button class="roundtool gold" aria-label="Favorites">★</button>
       </div>
     </header>
 
-    <section class="deckdr-bar">
-      <button class="backlink" type="button"><span>←</span> Back</button>
-      <div class="deckdr-title"><span class="mark"><i class="ms ms-planeswalker"></i></span><strong>Deck Dr.</strong></div>
-      <button class="deckdr-action" type="button" aria-label="Deck tools">⋯</button>
-    </section>
+    <div class="deckdr-shell">
+      <section class="deckdr-bar">
+        <button class="backlink" data-screen="home" type="button"><span>←</span> Codex</button>
+        <div class="deckdr-title"><i class="ms ms-commander"></i><div><span>DECK DR.</span><small>COMMANDER DOSSIER</small></div></div>
+        <button class="deckdr-action" type="button" aria-label="Deck tools">⋯</button>
+      </section>
+      <nav class="tabs" aria-label="Deck Dr tabs">
+        <button class="tab" data-screen="decks">Decks</button>
+        <button class="tab" data-screen="build">Build</button>
+        <button class="tab" data-screen="analyze">Analyze</button>
+        <button class="tab" data-screen="test">Test</button>
+      </nav>
+    </div>
 
-    <nav class="tabs" aria-label="Deck Dr tabs">
-      <button class="tab" data-screen="decks">Decks</button>
-      <button class="tab" data-screen="build">Build</button>
-      <button class="tab" data-screen="analyze">Analyze</button>
-      <button class="tab" data-screen="home">Deck Gen</button>
-      <button class="tab" data-screen="decks">Top Deck Builds</button>
-      <button class="tab active" data-screen="test">Test</button>
-    </nav>
-
-    <section id="screen-home" class="screen">
-      <div class="home-hero glass">
-        <div class="hero-icon"><i class="ms ms-creature"></i></div>
-        <div><h2>Scan a Card</h2><p>Identify a card, pull its Oracle text, and get strategy context without leaving your deck workflow.</p></div>
+    <section id="screen-home" class="screen active home-screen">
+      <div class="archive-heading">
+        <div><span class="kicker">YOUR MTG REFERENCE</span><h1>What are you looking for?</h1></div>
+        <i class="ms ms-planeswalker archive-watermark"></i>
       </div>
-      <div class="searchrow"><input class="searchbox" placeholder="Ask anything about MTG…"/><button class="searchbutton" aria-label="Search">⌕</button></div>
-      <div class="smartpill">✦ Smart Search · Ask questions, find combos, get strategy</div>
-      <div class="feature-list">
-        <article class="feature red"><div class="feature-icon"><i class="ms ms-20"></i></div><div><h3>Life Tracker</h3><p>2–6 player life, commander damage, poison, and counters.</p></div><span class="chev">›</span></article>
-        <article class="feature green"><div class="feature-icon"><i class="ms ms-creature"></i></div><div><h3>Deck Dr.</h3><p>Build, import, analyze, and test your Commander decks.</p></div><span class="chev">›</span></article>
-        <article class="feature blue"><div class="feature-icon"><i class="ms ms-artifact"></i></div><div><h3>Collections</h3><p>Your cards, decks, wishlist, and ownership-aware suggestions.</p></div><span class="chev">›</span></article>
-        <article class="feature purple"><div class="feature-icon"><i class="ms ms-instant"></i></div><div><h3>Combo & Theme Finder <span class="pro-badge">PRO</span></h3><p>Find verified combos and deck themes by commander or color identity.</p></div><span class="chev">›</span></article>
-        <article class="feature gold"><div class="feature-icon"><i class="ms ms-commander"></i></div><div><h3>Discover Commanders <span class="pro-badge">PRO</span></h3><p>Browse commanders with a cleaner MTG-first visual hierarchy.</p></div><span class="chev">›</span></article>
-      </div>
-      <p class="concept-note">Concept: the colorful cards provide most of the color; the app chrome stays charcoal, gold, and restrained purple.</p>
-    </section>
 
-    <section id="screen-decks" class="screen">
-      <div class="eyebrow">Your library</div><h2 class="section-title">Commander Decks</h2><p class="section-sub">Same deck-first layout as the current app, but with quieter chrome so the card art stands out.</p>
-      <div class="toolbar"><button class="toolbtn">▣ Large</button><button class="selectlike">A–Z <span>⌄</span></button></div>
-      <div class="deck-list">
-        <article class="deck-card"><div class="deck-art"><img loading="lazy" src="https://api.scryfall.com/cards/named?exact=Kefka%2C%20Court%20Mage&format=image&version=art_crop" alt="Kefka card art"/><button class="deck-delete">×</button></div><div class="deck-meta"><h3>Clown</h3><p>100 cards · Kefka, Court Mage // Kefka, Ruler of Ruin</p><div class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i><i class="ms ms-r ms-cost"></i></div></div></article>
-        <article class="deck-card"><div class="deck-art"><img loading="lazy" src="https://api.scryfall.com/cards/named?exact=Gisa%20and%20Geralf&format=image&version=art_crop" alt="Gisa and Geralf card art"/><button class="deck-delete">×</button></div><div class="deck-meta"><h3>Grave Danger</h3><p>100 cards · Gisa and Geralf</p><div class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i></div></div></article>
-        <article class="deck-card"><div class="deck-art"><img loading="lazy" src="https://api.scryfall.com/cards/named?exact=Satoru%20Umezawa&format=image&version=art_crop" alt="Satoru Umezawa card art"/><button class="deck-delete">×</button></div><div class="deck-meta"><h3>Ninjutsu</h3><p>100 cards · Satoru Umezawa</p><div class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i></div></div></article>
-      </div>
-    </section>
+      <button class="scan-panel" type="button">
+        <span class="scan-icon"><i class="ms ms-artifact"></i></span>
+        <span><strong>Scan a Card</strong><small>Oracle text, rulings, prices, combos & strategy</small></span>
+        <b>⌁</b>
+      </button>
 
-    <section id="screen-build" class="screen">
-      <div class="eyebrow">Deck workshop</div><h2 class="section-title">Build & Manage</h2><p class="section-sub">Fewer competing button colors. Gold means an important deck action; purple means Codex intelligence/analysis.</p>
-      <article class="manage-card glass">
-        <div class="manage-head"><div><h2>Deck Management</h2><div class="current">Current: <strong>Clown</strong></div></div><i class="ms ms-commander mana-icon" style="color:var(--gold2)"></i></div>
-        <div class="button-grid">
-          <button class="actionbtn">Save Deck</button><button class="actionbtn">Save As New</button>
-          <button class="actionbtn">Load Deck</button><button class="actionbtn danger">New Deck</button>
-          <button class="widebtn purple">View Cards in This Deck</button>
-          <button class="widebtn purple">Auto-Fill to 100 Cards</button><div class="assistnote">Uses your commander, strategy, curve, and color identity.</div>
-          <button class="widebtn gold">Compare & Upgrade Deck</button><div class="assistnote">Compare your real list against a generated or saved deck.</div>
+      <div class="codex-search">
+        <i class="ms ms-instant"></i>
+        <input placeholder="Search cards, commanders, rules, combos…" />
+        <button aria-label="Search">⌕</button>
+      </div>
+      <button class="intelligence-strip" type="button"><span>✦</span><span><b>Codex Intelligence</b><small>Ask about a card, deck, interaction, or matchup</small></span><em>PRO</em></button>
+
+      <section class="archive-section">
+        <header class="section-head"><div><span>RECENTLY VIEWED</span><h2>Cards in your Codex</h2></div><button>View all</button></header>
+        <div class="card-strip">
+          <article class="card-entry"><img src="https://api.scryfall.com/cards/named?exact=Kefka%2C%20Court%20Mage&format=image&version=normal" alt="Kefka, Court Mage"/><div><b>Kefka</b><span>Legendary Creature</span></div></article>
+          <article class="card-entry"><img src="https://api.scryfall.com/cards/named?exact=Rhystic%20Study&format=image&version=normal" alt="Rhystic Study"/><div><b>Rhystic Study</b><span>Enchantment</span></div></article>
+          <article class="card-entry"><img src="https://api.scryfall.com/cards/named?exact=Cyclonic%20Rift&format=image&version=normal" alt="Cyclonic Rift"/><div><b>Cyclonic Rift</b><span>Instant</span></div></article>
+          <article class="card-entry"><img src="https://api.scryfall.com/cards/named?exact=Sol%20Ring&format=image&version=normal" alt="Sol Ring"/><div><b>Sol Ring</b><span>Artifact</span></div></article>
         </div>
-      </article>
-      <article class="chat-card glass"><div class="chat-title">✦ MTG CODEX Chat · About This Deck</div><div class="chat-body"><div class="assistant-bubble"><strong>MTG CODEX</strong><br/>You have a 100-card Kefka deck loaded. Ask about cuts, swaps, combos, mana, mulligans, or matchups. Suggestions can respect your collection.</div><div class="chat-input"><input placeholder="Ask about cuts, swaps and combos…"/><button class="sendbtn">→</button></div></div></article>
+      </section>
+
+      <section class="archive-section">
+        <header class="section-head"><div><span>YOUR DECKS</span><h2>Commander shelf</h2></div><button data-screen="decks">Open Deck Dr.</button></header>
+        <div class="shelf-list">
+          <button class="shelf-card" data-screen="analyze">
+            <img src="https://api.scryfall.com/cards/named?exact=Kefka%2C%20Court%20Mage&format=image&version=art_crop" alt="Kefka art"/>
+            <span class="shelf-copy"><strong>Clown</strong><small>Kefka, Court Mage // Kefka, Ruler of Ruin</small><span class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i><i class="ms ms-r ms-cost"></i></span></span>
+            <b class="shelf-arrow">›</b>
+          </button>
+          <button class="shelf-card" data-screen="analyze">
+            <img src="https://api.scryfall.com/cards/named?exact=Satoru%20Umezawa&format=image&version=art_crop" alt="Satoru Umezawa art"/>
+            <span class="shelf-copy"><strong>Ninjutsu</strong><small>Satoru Umezawa</small><span class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i></span></span>
+            <b class="shelf-arrow">›</b>
+          </button>
+        </div>
+      </section>
+
+      <section class="archive-section tools-section">
+        <header class="section-head"><div><span>CODEX TOOLS</span><h2>Explore Magic</h2></div></header>
+        <div class="index-list">
+          <button class="index-row"><span class="index-symbol"><i class="ms ms-commander"></i></span><span><strong>Commander Index</strong><small>Browse commanders by color identity, theme, and archetype</small></span><b>›</b></button>
+          <button class="index-row"><span class="index-symbol purple"><i class="ms ms-instant"></i></span><span><strong>Combo Archive <em>PRO</em></strong><small>Verified interactions and combo lines</small></span><b>›</b></button>
+          <button class="index-row"><span class="index-symbol"><i class="ms ms-library"></i></span><span><strong>Collection Vault</strong><small>Cards you own, want, and use across decks</small></span><b>›</b></button>
+          <button class="index-row"><span class="index-symbol"><i class="ms ms-20"></i></span><span><strong>Life & Commander Tracker</strong><small>2–6 players, poison, commander damage, counters</small></span><b>›</b></button>
+        </div>
+      </section>
     </section>
 
-    <section id="screen-analyze" class="screen">
-      <article class="stat-hero glass"><div class="bigstat">100</div><div class="stat-label">cards in deck</div></article>
-      <div class="field-label">Commander</div>
-      <div class="commander-select"><span>Kefka, Court Mage // Kefka, Ruler of Ruin</span><span>⌄</span></div>
-      <div class="commander-chip"><i class="ms ms-commander"></i>&nbsp; Kefka, Court Mage // Kefka, Ruler of Ruin</div>
-      <div class="deck-colors"><span>Deck Colors</span><i class="ms ms-u ms-cost mana-icon"></i><i class="ms ms-b ms-cost mana-icon"></i><i class="ms ms-r ms-cost mana-icon"></i></div>
-      <div class="field-label">Color Breakdown</div>
-      <div class="breakdown">
-        <div class="color-row"><i class="ms ms-u ms-cost mana-icon"></i><div><div class="pct"><strong>18%</strong><span>20 cards</span></div><div class="meter"><i style="width:18%;--bar:#2b91dc"></i></div></div></div>
-        <div class="color-row"><i class="ms ms-b ms-cost mana-icon"></i><div><div class="pct"><strong>21%</strong><span>23 cards</span></div><div class="meter"><i style="width:21%;--bar:#77777c"></i></div></div></div>
-        <div class="color-row"><i class="ms ms-r ms-cost mana-icon"></i><div><div class="pct"><strong>15%</strong><span>16 cards</span></div><div class="meter"><i style="width:15%;--bar:#d95747"></i></div></div></div>
-        <div class="color-row"><i class="ms ms-c ms-cost mana-icon"></i><div><div class="pct"><strong>46%</strong><span>51 cards</span></div><div class="meter"><i style="width:46%;--bar:#b8b9bd"></i></div></div></div>
-      </div>
-      <div class="field-label" style="margin-top:24px">Mana Curve</div>
-      <div class="curve">
-        <div class="curve-col"><b>0</b><div class="curve-bar" style="height:3%"></div><span>0</span></div>
-        <div class="curve-col"><b>4</b><div class="curve-bar" style="height:22%"></div><span>1</span></div>
-        <div class="curve-col"><b>17</b><div class="curve-bar" style="height:88%"></div><span>2</span></div>
-        <div class="curve-col"><b>13</b><div class="curve-bar" style="height:67%"></div><span>3</span></div>
-        <div class="curve-col"><b>9</b><div class="curve-bar" style="height:48%"></div><span>4</span></div>
-        <div class="curve-col"><b>10</b><div class="curve-bar" style="height:54%"></div><span>5</span></div>
-        <div class="curve-col"><b>4</b><div class="curve-bar" style="height:22%"></div><span>6</span></div>
-        <div class="curve-col"><b>5</b><div class="curve-bar" style="height:27%"></div><span>7+</span></div>
+    <section id="screen-decks" class="screen deckdr-screen">
+      <header class="page-title"><span>DECK ARCHIVE</span><h1>Your Commander decks</h1><p>Each deck is treated like a Codex dossier, with its commander and identity at the center.</p></header>
+      <div class="archive-toolbar"><button><i class="ms ms-library"></i> All decks</button><button>A–Z ⌄</button></div>
+      <div class="dossier-list">
+        <button class="dossier" data-screen="analyze"><div class="dossier-art"><img src="https://api.scryfall.com/cards/named?exact=Kefka%2C%20Court%20Mage&format=image&version=art_crop" alt="Kefka art"/></div><div class="dossier-body"><span class="dossier-index">DOSSIER 01</span><h2>Clown</h2><p>Kefka, Court Mage // Kefka, Ruler of Ruin</p><div class="dossier-meta"><span>100 cards</span><span>Grixis</span><span class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i><i class="ms ms-r ms-cost"></i></span></div></div><b class="dossier-arrow">›</b></button>
+        <button class="dossier" data-screen="analyze"><div class="dossier-art"><img src="https://api.scryfall.com/cards/named?exact=Gisa%20and%20Geralf&format=image&version=art_crop" alt="Gisa and Geralf art"/></div><div class="dossier-body"><span class="dossier-index">DOSSIER 02</span><h2>Grave Danger</h2><p>Gisa and Geralf</p><div class="dossier-meta"><span>100 cards</span><span>Zombies</span><span class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i></span></div></div><b class="dossier-arrow">›</b></button>
+        <button class="dossier" data-screen="analyze"><div class="dossier-art"><img src="https://api.scryfall.com/cards/named?exact=Satoru%20Umezawa&format=image&version=art_crop" alt="Satoru art"/></div><div class="dossier-body"><span class="dossier-index">DOSSIER 03</span><h2>Ninjutsu</h2><p>Satoru Umezawa</p><div class="dossier-meta"><span>100 cards</span><span>Ninjutsu</span><span class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i></span></div></div><b class="dossier-arrow">›</b></button>
       </div>
     </section>
 
-    <section id="screen-test" class="screen active">
-      <div class="test-hero"><div class="test-sigil"><i class="ms ms-commander"></i></div><h1>Test <span>Your Deck</span></h1><p>Play the deck on a full tabletop, practice decisions, or use Codex analysis without leaving Deck Dr.</p></div>
-      <div class="test-actions">
-        <button class="test-action primary" onclick="location.href='./index.html'"><span class="ico"><i class="ms ms-commander"></i></span><span><strong>Start Commander Playtest</strong><small>Load your deck and play on the full Commander Lab table.</small></span><b>→</b></button>
-        <button class="test-action pro"><span class="ico"><i class="ms ms-planeswalker"></i></span><span><strong>Simulate & Rate <span class="pro-badge">PRO</span></strong><small>Run Codex analysis separately from the interactive table.</small></span><b>→</b></button>
-        <button class="test-action"><span class="ico"><i class="ms ms-sorcery"></i></span><span><strong>Interactive Commander Tutorial</strong><small>Learn mulligans, mana, combat, triggers, and the table by doing.</small></span><b>→</b></button>
-      </div>
-      <article class="snapshot glass"><div class="snapshot-top"><div><h3>Clown</h3><p>Kefka, Court Mage // Kefka, Ruler of Ruin</p></div><div class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i><i class="ms ms-r ms-cost"></i></div></div><div class="snapshot-stats"><div class="mini-stat"><b>100</b><span>Cards</span></div><div class="mini-stat"><b>38</b><span>Lands</span></div><div class="mini-stat"><b>24</b><span>Creatures</span></div></div></article>
-      <p class="concept-note">This is only the design mock. “Start Commander Playtest” opens the existing functional preview.</p>
+    <section id="screen-build" class="screen deckdr-screen">
+      <section class="commander-banner">
+        <img src="https://api.scryfall.com/cards/named?exact=Kefka%2C%20Court%20Mage&format=image&version=art_crop" alt="Kefka art"/>
+        <div class="banner-shade"></div>
+        <div class="banner-copy"><span>ACTIVE DOSSIER</span><h1>Clown</h1><p>Kefka, Court Mage // Kefka, Ruler of Ruin</p><div class="identity large"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i><i class="ms ms-r ms-cost"></i></div></div>
+      </section>
+      <section class="ledger">
+        <header><span>DECK WORKBENCH</span><h2>Manage this list</h2></header>
+        <button class="ledger-row"><i class="ms ms-library"></i><span><strong>View decklist</strong><small>Browse all 100 cards by type, role, or mana value</small></span><b>›</b></button>
+        <button class="ledger-row"><i class="ms ms-commander"></i><span><strong>Change commander</strong><small>Validate color identity and partner/background rules</small></span><b>›</b></button>
+        <button class="ledger-row"><i class="ms ms-artifact"></i><span><strong>Save or duplicate</strong><small>Save changes, clone the deck, or create a new version</small></span><b>›</b></button>
+        <button class="ledger-row intelligence"><i class="ms ms-planeswalker"></i><span><strong>Codex Auto-Fill <em>PRO</em></strong><small>Fill open slots using commander, curve, strategy, and collection</small></span><b>›</b></button>
+        <button class="ledger-row intelligence"><i class="ms ms-instant"></i><span><strong>Compare & upgrade</strong><small>Find cuts, swaps, missing roles, and cleaner replacements</small></span><b>›</b></button>
+      </section>
+      <section class="codex-note"><span class="note-mark">✦</span><div><strong>Codex note</strong><p>Your deck has enough lands for casual Commander, but the 4–6 mana section is crowded. Analyze the dossier to see where the curve can tighten.</p></div><button data-screen="analyze">Analyze</button></section>
+    </section>
+
+    <section id="screen-analyze" class="screen deckdr-screen">
+      <section class="commander-banner analyze-banner">
+        <img src="https://api.scryfall.com/cards/named?exact=Kefka%2C%20Court%20Mage&format=image&version=art_crop" alt="Kefka art"/>
+        <div class="banner-shade"></div>
+        <div class="banner-copy"><span>COMMANDER DOSSIER</span><h1>Clown</h1><p>Kefka, Court Mage // Kefka, Ruler of Ruin</p><div class="identity large"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i><i class="ms ms-r ms-cost"></i></div></div>
+      </section>
+
+      <section class="dossier-summary">
+        <div><span>CARDS</span><b>100</b></div><div><span>LANDS</span><b>38</b></div><div><span>CREATURES</span><b>24</b></div><div><span>AVG. MV</span><b>3.4</b></div>
+      </section>
+
+      <section class="codex-sheet">
+        <header class="sheet-title"><div><span>MANA PROFILE</span><h2>Color identity & curve</h2></div><span class="sheet-id">01</span></header>
+        <div class="color-ledger">
+          <div><i class="ms ms-u ms-cost"></i><span><b>Blue</b><small>20 cards · 18%</small></span><em style="--w:18%;--c:#2c92da"></em></div>
+          <div><i class="ms ms-b ms-cost"></i><span><b>Black</b><small>23 cards · 21%</small></span><em style="--w:21%;--c:#77747a"></em></div>
+          <div><i class="ms ms-r ms-cost"></i><span><b>Red</b><small>16 cards · 15%</small></span><em style="--w:15%;--c:#d85b48"></em></div>
+          <div><i class="ms ms-c ms-cost"></i><span><b>Colorless / lands</b><small>51 cards · 46%</small></span><em style="--w:46%;--c:#b6b3ad"></em></div>
+        </div>
+        <div class="curve"><div><b>0</b><i style="height:4%"></i><span>0</span></div><div><b>4</b><i style="height:23%"></i><span>1</span></div><div><b>17</b><i style="height:88%"></i><span>2</span></div><div><b>13</b><i style="height:68%"></i><span>3</span></div><div><b>9</b><i style="height:49%"></i><span>4</span></div><div><b>10</b><i style="height:54%"></i><span>5</span></div><div><b>4</b><i style="height:23%"></i><span>6</span></div><div><b>5</b><i style="height:28%"></i><span>7+</span></div></div>
+      </section>
+
+      <section class="codex-sheet">
+        <header class="sheet-title"><div><span>DECK COMPOSITION</span><h2>What the deck is made of</h2></div><span class="sheet-id">02</span></header>
+        <div class="type-grid">
+          <div><i class="ms ms-creature"></i><span><b>24</b><small>Creatures</small></span></div>
+          <div><i class="ms ms-instant"></i><span><b>12</b><small>Instants</small></span></div>
+          <div><i class="ms ms-sorcery"></i><span><b>10</b><small>Sorceries</small></span></div>
+          <div><i class="ms ms-artifact"></i><span><b>9</b><small>Artifacts</small></span></div>
+          <div><i class="ms ms-enchantment"></i><span><b>7</b><small>Enchantments</small></span></div>
+          <div><i class="ms ms-land"></i><span><b>38</b><small>Lands</small></span></div>
+        </div>
+      </section>
+
+      <section class="codex-reading">
+        <span class="reading-icon"><i class="ms ms-planeswalker"></i></span>
+        <div><span>CODEX READING</span><h2>Midrange control with a crowded upper curve</h2><p>The list has healthy mana coverage and interaction, but several 4–6 mana cards compete for the same turns. Trimming two expensive flex cards would make Kefka's disruptive turns smoother.</p><button>See suggested cuts</button></div>
+      </section>
+    </section>
+
+    <section id="screen-test" class="screen deckdr-screen">
+      <section class="commander-banner test-banner">
+        <img src="https://api.scryfall.com/cards/named?exact=Kefka%2C%20Court%20Mage&format=image&version=art_crop" alt="Kefka art"/>
+        <div class="banner-shade"></div>
+        <div class="banner-copy"><span>FIELD TEST</span><h1>Put the dossier on the table</h1><p>Practice the deck, test opening hands, or ask the Codex to review a line.</p></div>
+      </section>
+      <section class="test-menu">
+        <button class="test-row primary" onclick="location.href='./index.html'"><span><i class="ms ms-commander"></i></span><div><b>Start Commander Playtest</b><small>Open the full interactive Commander Lab table</small></div><em>PLAY ›</em></button>
+        <button class="test-row"><span><i class="ms ms-hand"></i></span><div><b>Opening Hand Lab</b><small>Practice mulligans and your first four turns</small></div><em>OPEN ›</em></button>
+        <button class="test-row intelligence"><span><i class="ms ms-planeswalker"></i></span><div><b>Simulate & Rate <sup>PRO</sup></b><small>Run Codex analysis without entering the tabletop</small></div><em>RUN ›</em></button>
+        <button class="test-row"><span><i class="ms ms-sorcery"></i></span><div><b>Interactive Commander Tutorial</b><small>Learn rules and controls by actually playing</small></div><em>LEARN ›</em></button>
+      </section>
+      <section class="test-ledger"><div><span>DECK</span><b>Clown</b></div><div><span>IDENTITY</span><span class="identity"><i class="ms ms-u ms-cost"></i><i class="ms ms-b ms-cost"></i><i class="ms ms-r ms-cost"></i></span></div><div><span>CARDS</span><b>100</b></div></section>
     </section>
 
     <nav class="bottom-nav" aria-label="App navigation">
-      <button class="navbtn" data-target="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-5.5v-7H9v7H3.5a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></button>
-      <button class="navbtn" data-target="home" aria-label="Scan"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6l1.4-2h5.2L16 6M8.5 13a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0Z"/></svg><span>Scan</span></button>
+      <button class="navbtn active" data-target="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-5.5v-7H9v7H3.5a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></button>
+      <button class="navbtn" data-target="home" aria-label="Scan"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6l1.4-2h5.2L16 6M8.5 13a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0Z"/></svg><span>Scan</span></button>
       <button class="navbtn" data-target="home" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search</span></button>
       <button class="navbtn" data-target="decks" aria-label="Decks"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><span>Decks</span></button>
-      <button class="navbtn" data-target="decks" aria-label="Collection"><svg viewBox="0 0 24 24"><path d="m12 2 8 4.4v11.2L12 22l-8-4.4V6.4z"/><path d="m4 6.4 8 4.4 8-4.4M12 10.8V22"/></svg><span>Collection</span></button>
-      <button class="navbtn active" data-target="test" aria-label="Game"><svg viewBox="0 0 24 24"><path d="M12 2 3.8 6.8v10.4L12 22l8.2-4.8V6.8z"/><path d="M8.5 9.3 15.5 14.7M15.5 9.3 8.5 14.7"/></svg><span>Game</span></button>
+      <button class="navbtn" data-target="decks" aria-label="Collection"><svg viewBox="0 0 24 24"><path d="m12 2 8 4.4v11.2L12 22l-8-4.4V6.4zM4 6.4l8 4.5 8-4.5M12 10.9V22"/></svg><span>Collection</span></button>
+      <button class="navbtn" data-target="test" aria-label="Game"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Game</span></button>
     </nav>
   </main>
 </div>
 <script>
 (() => {
-  const screens = [...document.querySelectorAll('.screen')];
-  const tabs = [...document.querySelectorAll('.tab')];
-  const nav = [...document.querySelectorAll('.navbtn')];
+  const screens=[...document.querySelectorAll('.screen')];
+  const tabs=[...document.querySelectorAll('.tab')];
+  const nav=[...document.querySelectorAll('.navbtn')];
   function show(name){
-    screens.forEach(el => el.classList.toggle('active', el.id === `screen-${name}`));
-    tabs.forEach(el => el.classList.toggle('active', el.dataset.screen === name));
-    nav.forEach(el => el.classList.toggle('active', el.dataset.target === name));
-    document.querySelector('.app-frame')?.scrollTo?.({top:0, behavior:'smooth'});
-    window.scrollTo({top:0, behavior:'smooth'});
+    screens.forEach(el=>el.classList.toggle('active',el.id===`screen-${name}`));
+    tabs.forEach(el=>el.classList.toggle('active',el.dataset.screen===name));
+    nav.forEach(el=>el.classList.toggle('active',el.dataset.target===name || (name!=='home' && el.dataset.target==='decks' && ['decks','build','analyze'].includes(name))));
+    document.body.classList.toggle('in-deckdr',name!=='home');
+    window.scrollTo({top:0,behavior:'instant'});
   }
-  tabs.forEach(el => el.addEventListener('click', () => show(el.dataset.screen)));
-  nav.forEach(el => el.addEventListener('click', () => show(el.dataset.target)));
-  document.querySelector('.backlink')?.addEventListener('click', () => show('home'));
+  document.addEventListener('click',e=>{
+    const target=e.target.closest('[data-screen],[data-target]');
+    if(!target)return;
+    const name=target.dataset.screen||target.dataset.target;
+    if(name)show(name);
+  });
+  show('home');
 })();
 </script>
 </body>
